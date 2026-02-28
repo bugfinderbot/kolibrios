@@ -68,6 +68,8 @@ static const uint8_t block_type_tab[2][4][8][2] = {
 };
 
 static const uint8_t size2index[4][4] = {
+    if (!mp->changes_map || !mp->vpt || !mp->hpt)
+        return AVERROR(ENOMEM);
     { -1, 3, 1, 1 },
     {  3, 0, 0, 0 },
     {  2, 0, 0, 0 },
