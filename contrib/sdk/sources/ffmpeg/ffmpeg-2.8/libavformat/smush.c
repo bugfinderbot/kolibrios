@@ -120,6 +120,11 @@ static int smush_read_header(AVFormatContext *ctx)
                     return AVERROR_INVALIDDATA;
 
                 avio_skip(pb, chunk_size - 8);
+    if (smk->pts_inc > INT_MAX / 100) {
+        av_log(s, AV_LOG_ERROR, "pts_inc %d is too large\n", smk->pts_inc);
+        return AVERROR_INVALIDDATA;
+    }
+
                 read += chunk_size;
                 break;
             case MKBETAG('B', 'l', '1', '6'):
