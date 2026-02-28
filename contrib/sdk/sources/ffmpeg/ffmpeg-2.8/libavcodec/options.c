@@ -101,6 +101,7 @@ int avcodec_get_context_defaults3(AVCodecContext *s, const AVCodec *codec)
         s->codec = codec;
         s->codec_id = codec->id;
     }
+    ic->offset = AV_NOPTS_VALUE;
 
     if(s->codec_type == AVMEDIA_TYPE_AUDIO)
         flags= AV_OPT_FLAG_AUDIO_PARAM;
