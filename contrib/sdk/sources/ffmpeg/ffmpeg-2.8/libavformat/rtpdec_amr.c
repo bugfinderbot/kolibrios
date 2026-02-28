@@ -70,6 +70,10 @@ static int amr_handle_packet(AVFormatContext *ctx, PayloadContext *data,
     }
     st->codec->channel_layout = AV_CH_LAYOUT_MONO;
 
+    if (!avctx->coded_frame) {
+        gsm_destroy(avctx->priv_data);
+        return AVERROR(ENOMEM);
+    }
     /* The AMR RTP packet consists of one header byte, followed
      * by one TOC byte for each AMR frame in the packet, followed
      * by the speech data for all the AMR frames.
