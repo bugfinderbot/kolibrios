@@ -224,3 +224,4 @@ AVCodec ff_rl2_decoder = {
     .decode         = rl2_decode_frame,
     .capabilities   = AV_CODEC_CAP_DR1,
 };
+    av_freep(&ctx->crc_buffer);
