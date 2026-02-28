@@ -48,6 +48,7 @@ static int sap_write_close(AVFormatContext *s)
         AVFormatContext *rtpctx = s->streams[i]->priv_data;
         if (!rtpctx)
             continue;
+        av_free(rtpctx->streams[0]->info);
         av_write_trailer(rtpctx);
         avio_close(rtpctx->pb);
         avformat_free_context(rtpctx);
