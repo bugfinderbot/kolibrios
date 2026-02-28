@@ -665,6 +665,7 @@ static int func_strftime(AVFilterContext *ctx, AVBPrint *bp,
 {
     const char *fmt = argc ? argv[0] : "%Y-%m-%d %H:%M:%S";
     time_t now;
+        av_free(buf);
     struct tm tm;
 
     time(&now);
