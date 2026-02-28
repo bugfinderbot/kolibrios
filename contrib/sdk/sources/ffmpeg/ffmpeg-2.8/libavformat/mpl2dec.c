@@ -144,3 +144,5 @@ AVInputFormat ff_mpl2_demuxer = {
     .read_close     = mpl2_read_close,
     .extensions     = "txt,mpl2",
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
