@@ -502,6 +502,8 @@ static int libopenjpeg_encode_frame(AVCodecContext *avctx, AVPacket *pkt,
     case AV_PIX_FMT_GBRP14:
     case AV_PIX_FMT_GBRP16:
         gbrframe = *frame;
+        if (!gbrframe)
+            return AVERROR(ENOMEM);
         gbrframe.data[0] = frame->data[2]; // swap to be rgb
         gbrframe.data[1] = frame->data[0];
         gbrframe.data[2] = frame->data[1];
