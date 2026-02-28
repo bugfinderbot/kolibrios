@@ -1451,3 +1451,4 @@ AVCodec ff_exr_decoder = {
                         AV_CODEC_CAP_SLICE_THREADS,
     .priv_class       = &exr_class,
 };
+    av_freep(&ctx->crc_buffer);
