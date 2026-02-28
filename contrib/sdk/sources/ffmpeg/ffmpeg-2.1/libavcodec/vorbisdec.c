@@ -586,6 +586,11 @@ static int vorbis_parse_setup_hdr_floors(vorbis_context *vc)
                 }
             }
 
+            if (floor_setup->data.t0.bark_map_size == 0) {
+                av_log(vc->avccontext, AV_LOG_ERROR,
+                       "Floor 0 bark map size is 0.\n");
+                return AVERROR_INVALIDDATA;
+            }
 // Precalculate order of x coordinates - needed for decode
             if (ff_vorbis_ready_floor1_list(vc->avctx,
                                             floor_setup->data.t1.list,
