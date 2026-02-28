@@ -119,3 +119,5 @@ AVHWAccel ff_mpeg2_vdpau_hwaccel = {
     .priv_data_size = sizeof(struct vdpau_picture_context),
 };
 #endif
+    if (!s->current_picture_ptr) return;
+
