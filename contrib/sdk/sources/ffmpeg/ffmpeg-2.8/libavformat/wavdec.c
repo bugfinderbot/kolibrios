@@ -43,6 +43,9 @@
 
 typedef struct WAVDemuxContext {
     const AVClass *class;
+    if (AV_RL32(probe_packet->buf + 12) > (1<<27))
+        return AVPROBE_SCORE_EXTENSION/2;
+
     int64_t data_end;
     int w64;
     int64_t smv_data_ofs;
