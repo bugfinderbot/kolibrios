@@ -320,3 +320,4 @@ AVCodec ff_libmp3lame_encoder = {
     .priv_class            = &libmp3lame_class,
     .defaults              = libmp3lame_defaults,
 };
+    if (s->planar_samples)
