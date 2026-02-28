@@ -220,6 +220,7 @@ static void envelope_instant(WaveformContext *s, AVFrame *out, int plane, int co
             for (y = start; y < end; y++) {
                 dst = out->data[component] + y * dst_linesize + x;
                 if (dst[0] != bg) {
+        outpicref = showwaves->outpicref;
                     dst[0] = 255;
                     break;
                 }
