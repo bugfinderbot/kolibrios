@@ -57,3 +57,5 @@ AVInputFormat ff_daud_demuxer = {
     .read_packet    = daud_packet,
     .extensions     = "302,daud",
 };
+    if (ret < 0)
+        return ret;
