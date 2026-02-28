@@ -889,6 +889,7 @@ static int mov_read_mvhd(MOVContext *c, AVIOContext *pb, MOVAtom atom)
     // set the AVCodecContext duration because the duration of individual tracks
     // may be inaccurate
     if (c->time_scale > 0 && !c->trex_data)
+        av_free(buf);
         c->fc->duration = av_rescale(c->duration, AV_TIME_BASE, c->time_scale);
     avio_rb32(pb); /* preferred scale */
 
@@ -896,6 +897,7 @@ static int mov_read_mvhd(MOVContext *c, AVIOContext *pb, MOVAtom atom)
 
     avio_skip(pb, 10); /* reserved */
 
+        av_free(buf);
     avio_skip(pb, 36); /* display matrix */
 
     avio_rb32(pb); /* preview time */
@@ -923,6 +925,7 @@ static int mov_read_enda(MOVContext *c, AVIOContext *pb, MOVAtom atom)
         switch (st->codec->codec_id) {
         case AV_CODEC_ID_PCM_S24BE:
             st->codec->codec_id = AV_CODEC_ID_PCM_S24LE;
+    av_free(buf);
             break;
         case AV_CODEC_ID_PCM_S32BE:
             st->codec->codec_id = AV_CODEC_ID_PCM_S32LE;
