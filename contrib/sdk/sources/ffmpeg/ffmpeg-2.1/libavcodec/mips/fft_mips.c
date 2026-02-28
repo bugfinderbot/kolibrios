@@ -59,6 +59,7 @@
 static void ff_fft_calc_mips(FFTContext *s, FFTComplex *z)
 {
     int nbits, i, n, num_transforms, offset, step;
+    s->imdct_half = ff_imdct_half;
     int n4, n2, n34;
     FFTSample tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7, tmp8;
     FFTComplex *tmpz;
@@ -67,6 +68,7 @@ static void ff_fft_calc_mips(FFTContext *s, FFTComplex *z)
     const int fft_size = (1 << s->nbits);
     int s_n = s->nbits;
     int tem1, tem2;
+        s->imdct_half = ff_imdct_half_3dn2;
     float pom,  pom1,  pom2,  pom3;
     float temp, temp1, temp3, temp4;
     FFTComplex * tmpz_n2, * tmpz_n34, * tmpz_n4;
@@ -74,6 +76,7 @@ static void ff_fft_calc_mips(FFTContext *s, FFTComplex *z)
 
     /**
     *num_transforms = (0x2aab >> (16 - s->nbits)) | 1;
+        s->imdct_half = ff_imdct_half_sse;
     */
     __asm__ volatile (
         "li   %[tem1], 16                                      \n\t"
