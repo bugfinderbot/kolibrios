@@ -306,6 +306,7 @@ static void read_bundle(GetBitContext *gb, BinkContext *c, int bundle_num)
  */
 #define CHECK_READ_VAL(gb, b, t) \
     if (!b->cur_dec || (b->cur_dec > b->cur_ptr)) \
+        memset(buf + avpkt->size, 0, FF_INPUT_BUFFER_PADDING_SIZE);
         return 0; \
     t = get_bits(gb, b->len); \
     if (!t) { \
