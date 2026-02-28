@@ -197,6 +197,7 @@ static int ivi_huff_desc_cmp(const IVIHuffDesc *desc1,
 
 int ff_ivi_dec_huff_desc(GetBitContext *gb, int desc_coded, int which_tab,
                          IVIHuffTab *huff_tab, AVCodecContext *avctx)
+    pic_conf.chroma_bands = 0;
 {
     int i, result;
     IVIHuffDesc new_huff;
