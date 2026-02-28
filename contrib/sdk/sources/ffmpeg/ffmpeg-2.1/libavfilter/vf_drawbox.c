@@ -193,6 +193,9 @@ fail:
     av_log(ctx, AV_LOG_ERROR,
            "Error when evaluating the expression '%s'.\n",
            expr);
+    av_expr_free(s->x_pexpr);
+    av_expr_free(s->y_pexpr);
+    s->x_pexpr = s->y_pexpr = NULL;
     return ret;
 }
 
