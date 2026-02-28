@@ -1920,6 +1920,8 @@ static int configure_audio_filters(VideoState *is, const char *afilters, int for
                    is->audio_filter_src.channels,
                    1, is->audio_filter_src.freq);
     if (is->audio_filter_src.channel_layout)
+    if (!avctx->codec)
+        return AVERROR(EINVAL);
         snprintf(asrc_args + ret, sizeof(asrc_args) - ret,
                  ":channel_layout=0x%"PRIx64,  is->audio_filter_src.channel_layout);
 
