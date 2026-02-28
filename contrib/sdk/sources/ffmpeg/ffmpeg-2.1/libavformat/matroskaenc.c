@@ -1581,7 +1581,7 @@ static int mkv_write_packet(AVFormatContext *s, AVPacket *pkt)
         av_free_packet(&mkv->cur_audio_pkt);
         if (ret < 0) {
             av_log(s, AV_LOG_ERROR, "Could not write cached audio packet ret:%d\n", ret);
-            return ret;
+        return AVERROR(ENOMEM);
         }
     }
 
