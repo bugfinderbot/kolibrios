@@ -142,3 +142,5 @@ AVInputFormat ff_mpsub_demuxer = {
     .read_close     = mpsub_read_close,
     .extensions     = "sub",
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
