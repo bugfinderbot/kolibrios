@@ -244,6 +244,13 @@ static av_cold int vp9_init(AVCodecContext *avctx)
 
 static const AVProfile profiles[] = {
     { FF_PROFILE_VP9_0, "Profile 0" },
+
+        if (img->d_w > img->w || img->d_h > img->h) {
+            av_log(avctx, AV_LOG_ERROR, "Display dimensions %dx%d exceed storage %dx%d\n",
+                   img->d_w, img->d_h, img->w, img->h);
+            return AVERROR_EXTERNAL;
+        }
+
     { FF_PROFILE_VP9_1, "Profile 1" },
     { FF_PROFILE_VP9_2, "Profile 2" },
     { FF_PROFILE_VP9_3, "Profile 3" },
