@@ -73,7 +73,7 @@ static int cache_open(URLContext *h, const char *arg, int flags)
 static int cache_read(URLContext *h, unsigned char *buf, int size)
 {
     Context *c= h->priv_data;
-    int r;
+    int64_t r;
 
     if(c->pos<c->end){
         r = read(c->fd, buf, FFMIN(size, c->end - c->pos));
