@@ -62,6 +62,9 @@ static void rl2_rle_decode(Rl2Context *s, const uint8_t *in, int size,
 {
     int base_x = video_base % s->avctx->width;
     int base_y = video_base / s->avctx->width;
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
     int stride_adj = stride - s->avctx->width;
     int i;
     const uint8_t *back_frame = s->back_frame;
