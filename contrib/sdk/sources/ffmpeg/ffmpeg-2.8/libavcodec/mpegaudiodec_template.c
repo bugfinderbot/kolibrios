@@ -998,6 +998,9 @@ static int huffman_decode(MPADecodeContext *s, GranuleDef *g,
     i = get_bits_count(&s->gb);
     switch_buffer(s, &i, &end_pos, &end_pos2);
 
+    if (s->frame.data[0])
+        avctx->release_buffer(avctx, &s->frame);
+
     return 0;
 }
 
