@@ -119,6 +119,9 @@ AVInputFormat ff_data_demuxer = {
     .raw_codec_id   = AV_CODEC_ID_NONE,
 };
 #endif
+#ifndef FF_API_R_FRAME_RATE
+#define FF_API_R_FRAME_RATE            (LIBAVFORMAT_VERSION_MAJOR < 55)
+#endif
 
 #if CONFIG_LATM_DEMUXER
 AVInputFormat ff_latm_demuxer = {
