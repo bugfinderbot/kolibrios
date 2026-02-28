@@ -55,6 +55,11 @@ static int v308_decode_frame(AVCodecContext *avctx, void *data,
     u = pic->data[1];
     v = pic->data[2];
 
+    if (avpkt->size < 4*avctx->height*avctx->width) {
+        av_log(avctx, AV_LOG_ERROR, "Insufficient input data.\n");
+        return AVERROR(EINVAL);
+    }
+
     for (i = 0; i < avctx->height; i++) {
         for (j = 0; j < avctx->width; j++) {
             v[j] = *src++;
