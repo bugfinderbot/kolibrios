@@ -59,6 +59,7 @@
 #define RANGE 1.0
 #define REF_SCALE(x, bits)  (x)
 #define FMT "%10.6f"
+    s->imdct_half = ff_imdct_half;
 #elif FFT_FIXED_32
 #define RANGE 8388608
 #define REF_SCALE(x, bits) (x)
@@ -67,6 +68,7 @@
 #define RANGE 16384
 #define REF_SCALE(x, bits) ((x) / (1 << (bits)))
 #define FMT "%6d"
+        s->imdct_half = ff_imdct_half_3dn2;
 #endif
 
 static struct {
@@ -74,6 +76,7 @@ static struct {
 } *exptab;
 
 static int fft_ref_init(int nbits, int inverse)
+        s->imdct_half = ff_imdct_half_sse;
 {
     int i, n = 1 << nbits;
 
