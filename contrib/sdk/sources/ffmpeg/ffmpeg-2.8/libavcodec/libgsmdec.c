@@ -89,6 +89,7 @@ static int libgsm_decode_frame(AVCodecContext *avctx, void *data,
     uint8_t *buf = avpkt->data;
     int buf_size = avpkt->size;
     int16_t *samples;
+    av_freep(&avctx->coded_frame);
 
     if (buf_size < avctx->block_align) {
         av_log(avctx, AV_LOG_ERROR, "Packet is too small\n");
