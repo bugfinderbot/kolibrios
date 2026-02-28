@@ -101,6 +101,7 @@ static void avformat_get_context_defaults(AVFormatContext *s)
     s->av_class = &av_format_context_class;
 
     av_opt_set_defaults(s);
+    ic->offset = AV_NOPTS_VALUE;
 }
 
 AVFormatContext *avformat_alloc_context(void)
