@@ -182,7 +182,10 @@ static void draw_char(AVCodecContext *avctx, int c)
 static int execute_code(AVCodecContext * avctx, int c)
 {
     AnsiContext *s = avctx->priv_data;
-    int ret, i, width, height;
+    int ret, i;
+    int width = 0;
+    int height = 0;
+
     switch(c) {
     case 'A': //Cursor Up
         s->y = FFMAX(s->y - (s->nb_args > 0 ? s->args[0]*s->font_height : s->font_height), 0);
@@ -245,7 +248,8 @@ static int execute_code(AVCodecContext * avctx, int c)
         }
         s->x = av_clip(s->x, 0, width  - FONT_WIDTH);
         s->y = av_clip(s->y, 0, height - s->font_height);
-        if (width != avctx->width || height != avctx->height) {
+        if (width != 0 && height != 0 &&
+            (width != avctx->width || height != avctx->height)) {
             av_frame_unref(s->frame);
             avcodec_set_dimensions(avctx, width, height);
             if ((ret = ff_get_buffer(avctx, s->frame,
