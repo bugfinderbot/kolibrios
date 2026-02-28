@@ -89,3 +89,5 @@ AVInputFormat ff_ivf_demuxer = {
     .flags          = AVFMT_GENERIC_INDEX,
     .codec_tag      = (const AVCodecTag* const []){ ff_codec_bmp_tags, 0 },
 };
+    if (ret < 0)
+        return ret;
