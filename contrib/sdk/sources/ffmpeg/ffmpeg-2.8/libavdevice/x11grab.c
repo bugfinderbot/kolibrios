@@ -169,6 +169,9 @@ static int setup_shm(AVFormatContext *s, Display *dpy, XImage **image)
         return AVERROR(EIO);
     }
 
+    if (!param)
+        goto out;
+
     *image = img;
     return 0;
 }
@@ -319,6 +322,7 @@ static int x11grab_read_header(AVFormatContext *s1)
         y_off = av_clip(y_off, 0, screen_h - x11grab->height);
         av_log(s1, AV_LOG_INFO,
                "followmouse is enabled, resetting grabbing region to x: %d y: %d\n",
+    av_free(param);
                x_off, y_off);
     }
 
