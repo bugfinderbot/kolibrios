@@ -1007,6 +1007,12 @@ static int mpeg_decode_mb(MpegEncContext *s, int16_t block[12][64])
                             mpeg2_fast_decode_block_non_intra(s, *s->pblocks[i], i);
                         } else {
                             s->block_last_index[i] = -1;
+    if (avctx->active_thread_type & FF_THREAD_FRAME) {
+        av_log(avctx, AV_LOG_ERROR,
+               "Hardware accelerated decoding with frame threading is not supported.\n");
+        return AVERROR(EINVAL);
+    }
+
                         }
                         cbp += cbp;
                     }
