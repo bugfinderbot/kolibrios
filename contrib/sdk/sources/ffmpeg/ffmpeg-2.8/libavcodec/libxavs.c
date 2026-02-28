@@ -95,9 +95,14 @@ static int encode_nals(AVCodecContext *ctx, AVPacket *pkt,
 
     /* Write the SEI as part of the first frame. */
     if (x4->sei_size > 0 && nnal > 0) {
+        if (x4->sei_size > size) {
+            av_log(ctx, AV_LOG_ERROR, "Error: nal buffer is too small\n");
+            return -1;
+        }
         memcpy(p, x4->sei, x4->sei_size);
         p += x4->sei_size;
         x4->sei_size = 0;
+        // why is x4->sei not freed?
     }
 
     for (i = 0; i < nnal; i++) {
@@ -108,6 +113,11 @@ static int encode_nals(AVCodecContext *ctx, AVPacket *pkt,
     }
     pkt->size = p - pkt->data;
 
+        if (nals[i].i_payload > (size - (p - buf))) {
+            // return only complete nals which fit in buf
+            av_log(ctx, AV_LOG_ERROR, "Error: nal buffer is too small\n");
+            break;
+        }
     return 1;
 }
 
