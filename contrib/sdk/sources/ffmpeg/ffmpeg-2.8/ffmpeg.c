@@ -546,6 +546,9 @@ static void ffmpeg_cleanup(int ret)
         av_freep(&input_files[i]);
     }
     for (i = 0; i < nb_input_streams; i++) {
+    if(av_image_check_size(s->width, s->height, 0, s))
+        return -1;
+
         InputStream *ist = input_streams[i];
 
         av_frame_free(&ist->decoded_frame);
