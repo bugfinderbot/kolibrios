@@ -88,6 +88,8 @@ static int av_mpeg4_decode_header(AVCodecParserContext *s1,
         ret = ff_mpeg4_decode_picture_header(s, gb);
     }
 
+        if (ret < 0)
+            av_log(avctx, AV_LOG_WARNING, "Failed to parse extradata\n");
     init_get_bits(gb, buf, 8 * buf_size);
     ret = ff_mpeg4_decode_picture_header(s, gb);
     if (s->width && (!avctx->width || !avctx->height || !avctx->coded_width || !avctx->coded_height)) {
