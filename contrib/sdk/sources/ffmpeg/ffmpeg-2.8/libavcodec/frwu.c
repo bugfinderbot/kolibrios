@@ -62,6 +62,9 @@ static int decode_frame(AVCodecContext *avctx, void *data, int *got_frame,
     if ((ret = ff_get_buffer(avctx, pic, 0)) < 0)
         return ret;
 
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
     pic->pict_type = AV_PICTURE_TYPE_I;
     pic->key_frame = 1;
 
