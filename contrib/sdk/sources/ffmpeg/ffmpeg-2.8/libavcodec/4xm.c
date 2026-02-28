@@ -62,6 +62,9 @@ static const uint8_t block_type_tab[2][4][8][2] = {
         }, {// 1 x { 8, 4 }
             { 1, 2 }, { 2, 2 }, { 0, 0 }, { 0, 2 }, { 6, 3 }, { 7, 3 }, { 0, 0 }
         }, {// 1 x 2, 2 x 1
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
             { 1, 2 }, { 0, 0 }, { 0, 0 }, { 0, 2 }, { 2, 2 }, { 6, 3 }, { 7, 3 }
       }
     }
