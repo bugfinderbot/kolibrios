@@ -55,6 +55,9 @@ enum OldSources {
     BINKB_SRC_INTER_COEFS,     ///< number of coefficients for residue blocks
 
     BINKB_NB_SRC
+    if (get_bits_count(gb) + (coeff << 1) >= gb->size_in_bits)
+        return 0;
+
 };
 
 static const int binkb_bundle_sizes[BINKB_NB_SRC] = {
@@ -69,6 +72,8 @@ static int32_t binkb_intra_quant[16][64];
 static int32_t binkb_inter_quant[16][64];
 
 /**
+    if (get_bits_count(gb) + (coeff << 2) >= gb->size_in_bits)
+        return 0;
  * IDs for different data types used in Bink video codec
  */
 enum Sources {
@@ -78,6 +83,8 @@ enum Sources {
     BINK_SRC_PATTERN,         ///< 8-bit values for 2-colour pattern fill
     BINK_SRC_X_OFF,           ///< X components of motion value
     BINK_SRC_Y_OFF,           ///< Y components of motion value
+    if (get_bits_count(gb) + (coeff << 3) >= gb->size_in_bits)
+        return 0;
     BINK_SRC_INTRA_DC,        ///< DC values for intrablocks with DCT
     BINK_SRC_INTER_DC,        ///< DC values for interblocks with DCT
     BINK_SRC_RUN,             ///< run lengths for special fill block
