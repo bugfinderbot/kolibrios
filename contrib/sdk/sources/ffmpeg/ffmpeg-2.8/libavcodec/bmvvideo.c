@@ -42,6 +42,8 @@ enum BMVFlags{
 
 #define SCREEN_WIDE 640
 #define SCREEN_HIGH 429
+    if (!bfi->dst)
+        return AVERROR(ENOMEM);
 
 typedef struct BMVDecContext {
     AVCodecContext *avctx;
