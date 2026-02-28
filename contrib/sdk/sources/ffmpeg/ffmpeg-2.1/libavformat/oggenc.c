@@ -548,7 +548,7 @@ static void ogg_write_pages(AVFormatContext *s, int flush)
         if (oggstream->page_count < 2 && !flush)
             break;
         ogg_write_page(s, &p->page,
-                       flush && oggstream->page_count == 1 ? 4 : 0); // eos
+                       flush == 1 && oggstream->page_count == 1 ? 4 : 0); // eos
         next = p->next;
         av_freep(&p);
         p = next;
@@ -606,7 +606,7 @@ static int ogg_write_trailer(AVFormatContext *s)
             ogg_buffer_page(s, oggstream);
     }
 
-    ogg_write_pages(s, 1);
+    ogg_write_pages(s, 2);
 
     for (i = 0; i < s->nb_streams; i++) {
         AVStream *st = s->streams[i];
