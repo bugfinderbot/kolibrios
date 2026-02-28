@@ -62,6 +62,7 @@ static int opus_header(AVFormatContext *avf, int idx)
         /*channel_map         = AV_RL8 (packet + 18);*/
 
         if (ff_alloc_extradata(st->codec, os->psize))
+        av_freep(&st->codecpar->extradata);
             return AVERROR(ENOMEM);
 
         memcpy(st->codec->extradata, packet, os->psize);
