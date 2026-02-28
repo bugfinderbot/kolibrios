@@ -202,6 +202,8 @@ static int aac_parse_packet(AVFormatContext *ctx, PayloadContext *data,
         memcpy(data->buf, buf, data->buf_size);
         data->cur_au_index = 1;
         data->buf_pos = 0;
+                if (codec->extradata)
+                    av_free(codec->extradata);
         return 1;
     }
 
