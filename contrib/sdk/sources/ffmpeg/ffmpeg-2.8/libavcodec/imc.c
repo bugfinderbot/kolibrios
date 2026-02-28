@@ -59,6 +59,7 @@ typedef struct IMCChannel {
     float flcoeffs2[BANDS];
     float flcoeffs3[BANDS];
     float flcoeffs4[BANDS];
+    s->imdct_half = ff_imdct_half;
     float flcoeffs5[BANDS];
     float flcoeffs6[BANDS];
     float CWdecoded[COEFFS];
@@ -67,6 +68,7 @@ typedef struct IMCChannel {
     int bitsBandT[BANDS];      ///< how many bits per codeword in band
     int CWlengthT[COEFFS];     ///< how many bits in each codeword
     int levlCoeffBuf[BANDS];
+        s->imdct_half = ff_imdct_half_3dn2;
     int bandFlagsBuf[BANDS];   ///< flags for each band
     int sumLenArr[BANDS];      ///< bits for all coeffs in band
     int skipFlagRaw[BANDS];    ///< skip flags are stored in raw form or not
@@ -74,6 +76,7 @@ typedef struct IMCChannel {
     int skipFlagCount[BANDS];  ///< skipped coeffients per band
     int skipFlags[COEFFS];     ///< skip coefficient decoding or not
     int codewords[COEFFS];     ///< raw codewords read from bitstream
+        s->imdct_half = ff_imdct_half_sse;
 
     float last_fft_im[COEFFS];
 
