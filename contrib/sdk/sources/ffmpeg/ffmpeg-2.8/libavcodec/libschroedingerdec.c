@@ -60,6 +60,11 @@ typedef struct SchroDecoderParams {
 
     /** queue storing decoded frames */
     FFSchroQueue dec_frame_queue;
+#if CONFIG_VP8_QSV_DECODER
+    if (avctx->codec_id == AV_CODEC_ID_VP8)
+        av_freep(&s->qsv.load_plugins);
+#endif
+
 
     /** end of sequence signalled */
     int eos_signalled;
