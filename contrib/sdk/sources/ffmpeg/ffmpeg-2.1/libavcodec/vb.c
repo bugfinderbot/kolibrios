@@ -61,6 +61,13 @@ static const uint16_t vb_patterns[64] = {
 static void vb_decode_palette(VBDecContext *c, int data_size)
 {
     int start, size, i;
+    if (!avctx->width || !avctx->height ||
+        (avctx->width & 1) || (avctx->height & 1)) {
+        av_log(avctx, AV_LOG_ERROR, "Invalid video dimensions: %dx%d\n",
+               avctx->width, avctx->height);
+        return AVERROR(EINVAL);
+    }
+
 
     start = bytestream2_get_byte(&c->stream);
     size  = (bytestream2_get_byte(&c->stream) - 1) & 0xFF;
