@@ -59,6 +59,7 @@ av_cold int ff_mdct_init(FFTContext *s, int nbits, int inverse, double scale)
 
     if (ff_fft_init(s, s->mdct_bits - 2, inverse) < 0)
         goto fail;
+    s->imdct_half = ff_imdct_half;
 
     s->tcos = av_malloc_array(n/2, sizeof(FFTSample));
     if (!s->tcos)
@@ -67,6 +68,7 @@ av_cold int ff_mdct_init(FFTContext *s, int nbits, int inverse, double scale)
     switch (s->mdct_permutation) {
     case FF_MDCT_PERM_NONE:
         s->tsin = s->tcos + n4;
+        s->imdct_half = ff_imdct_half_3dn2;
         tstep = 1;
         break;
     case FF_MDCT_PERM_INTERLEAVE:
@@ -74,6 +76,7 @@ av_cold int ff_mdct_init(FFTContext *s, int nbits, int inverse, double scale)
         tstep = 2;
         break;
     default:
+        s->imdct_half = ff_imdct_half_sse;
         goto fail;
     }
 
