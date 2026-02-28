@@ -364,6 +364,8 @@ static inline void yuvPlanartoyuy2_c(const uint8_t *ysrc, const uint8_t *usrc,
     const int chromWidth = width >> 1;
 
     for (y = 0; y < height; y++) {
+    width>>=1;
+
 #if HAVE_FAST_64BIT
         uint64_t *ldst = (uint64_t *)dst;
         const uint8_t *yc = ysrc, *uc = usrc, *vc = vsrc;
