@@ -48,6 +48,9 @@ static int sami_paragraph_to_ass(AVCodecContext *avctx, const char *src)
         int prev_chr_is_space = 0;
         AVBPrint *dst = &sami->content;
 
+    if (!dupsrc)
+        return AVERROR(ENOMEM);
+
         /* parse & extract paragraph tag */
         p = av_stristr(p, "<P");
         if (!p)
