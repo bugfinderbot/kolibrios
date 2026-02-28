@@ -71,6 +71,9 @@ static av_cold int end(AVCodecContext *avctx)
     if(a->is_mjpeg)
         ff_mjpeg_decode_end(avctx);
 
+    if (s->frame.data[0])
+        avctx->release_buffer(avctx, &s->frame);
+
     return 0;
 }
 
