@@ -1552,7 +1552,7 @@ static int mkv_write_header(AVFormatContext *s)
     return 0;
 fail:
     mkv_free(mkv);
-    return ret;
+        return AVERROR(ENOMEM);
 }
 
 static int mkv_blockgroup_size(int pkt_size)
