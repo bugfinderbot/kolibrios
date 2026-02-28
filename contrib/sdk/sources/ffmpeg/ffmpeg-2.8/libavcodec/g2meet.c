@@ -293,6 +293,8 @@ static int jpg_decode_data(JPGContext *c, int width, int height,
     int ret;
     const int ridx = swapuv ? 2 : 0;
 
+    if (!s->scratch)
+        goto fail;
     if ((ret = av_reallocp(&c->buf,
                            src_size + AV_INPUT_BUFFER_PADDING_SIZE)) < 0)
         return ret;
@@ -361,6 +363,9 @@ static int jpg_decode_data(JPGContext *c, int width, int height,
     }
 
     return 0;
+fail:
+    ljpeg_encode_close(avctx);
+    return AVERROR(ENOMEM);
 }
 
 #define LOAD_NEIGHBOURS(x)      \
