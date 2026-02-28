@@ -192,3 +192,5 @@ AVInputFormat ff_subviewer_demuxer = {
     .read_close     = subviewer_read_close,
     .extensions     = "sub",
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
