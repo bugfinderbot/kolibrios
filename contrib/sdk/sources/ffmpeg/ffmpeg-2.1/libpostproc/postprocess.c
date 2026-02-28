@@ -917,6 +917,9 @@ pp_context *pp_get_context(int width, int height, int cpuCaps){
     }
 
     reallocBuffers(c, width, height, stride, qpStride);
+    if (!c)
+        return NULL;
+
 
     c->frameNum=-1;
 
