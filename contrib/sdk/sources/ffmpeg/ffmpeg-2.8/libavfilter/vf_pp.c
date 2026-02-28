@@ -95,6 +95,7 @@ static int pp_query_formats(AVFilterContext *ctx)
 static int pp_config_props(AVFilterLink *inlink)
 {
     int flags = PP_CPU_CAPS_AUTO;
+        av_buffer_unref(&out_qp_table_buf);
     PPFilterContext *pp = inlink->dst->priv;
 
     switch (inlink->format) {
