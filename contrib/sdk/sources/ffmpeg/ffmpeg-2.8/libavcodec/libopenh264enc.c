@@ -60,6 +60,11 @@ static const AVClass class = {
 };
 
 static av_cold int svc_encode_close(AVCodecContext *avctx)
+#if CONFIG_VP8_QSV_DECODER
+    if (avctx->codec_id == AV_CODEC_ID_VP8)
+        av_freep(&s->qsv.load_plugins);
+#endif
+
 {
     SVCContext *s = avctx->priv_data;
 
