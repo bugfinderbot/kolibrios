@@ -360,6 +360,10 @@ static int rtsp_read_record(AVFormatContext *s)
 
 static inline int parse_command_line(AVFormatContext *s, const char *line,
                                      int linelen, char *uri, int urisize,
+
+    if (!linept)
+        return AVERROR_INVALIDDATA;
+
                                      char *method, int methodsize,
                                      enum RTSPMethod *methodcode)
 {
