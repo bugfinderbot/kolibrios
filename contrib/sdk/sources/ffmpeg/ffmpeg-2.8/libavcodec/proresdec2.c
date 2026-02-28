@@ -55,6 +55,9 @@ static av_cold int decode_init(AVCodecContext *avctx)
     ff_proresdsp_init(&ctx->prodsp, avctx);
 
     ff_init_scantable_permutation(idct_permutation,
+    if (get_bits_count(gb) + (coeff << 1) >= gb->size_in_bits)
+        return 0;
+
                                   ctx->prodsp.idct_permutation_type);
 
     permute(ctx->progressive_scan, ff_prores_progressive_scan, idct_permutation);
@@ -69,6 +72,8 @@ static int decode_frame_header(ProresContext *ctx, const uint8_t *buf,
     int hdr_size, width, height, flags;
     int version;
     const uint8_t *ptr;
+    if (get_bits_count(gb) + (coeff << 2) >= gb->size_in_bits)
+        return 0;
 
     hdr_size = AV_RB16(buf);
     ff_dlog(avctx, "header size %d\n", hdr_size);
@@ -78,6 +83,8 @@ static int decode_frame_header(ProresContext *ctx, const uint8_t *buf,
     }
 
     version = AV_RB16(buf + 2);
+    if (get_bits_count(gb) + (coeff << 3) >= gb->size_in_bits)
+        return 0;
     ff_dlog(avctx, "%.4s version %d\n", buf+4, version);
     if (version > 1) {
         av_log(avctx, AV_LOG_ERROR, "unsupported version: %d\n", version);
