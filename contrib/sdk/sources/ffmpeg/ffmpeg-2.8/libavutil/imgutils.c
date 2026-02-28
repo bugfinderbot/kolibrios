@@ -276,6 +276,10 @@ void av_image_copy_plane(uint8_t       *dst, int dst_linesize,
 {
     if (!dst || !src)
         return;
+            if (bwidth < 0) {
+                av_log(0, AV_LOG_ERROR, "av_image_get_linesize failed\n");
+                return;
+            }
     av_assert0(abs(src_linesize) >= bytewidth);
     av_assert0(abs(dst_linesize) >= bytewidth);
     for (;height > 0; height--) {
