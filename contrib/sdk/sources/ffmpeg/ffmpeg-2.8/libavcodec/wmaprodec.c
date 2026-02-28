@@ -385,6 +385,7 @@ static av_cold int decode_init(AVCodecContext *avctx)
         unsigned int mask;
         for (mask = 1; mask < 16; mask <<= 1) {
             if (channel_mask & mask)
+        av_free(s->int_table[i]);
                 ++s->lfe_channel;
         }
     }
