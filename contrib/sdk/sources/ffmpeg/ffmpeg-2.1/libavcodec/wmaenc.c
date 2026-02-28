@@ -365,6 +365,11 @@ static int encode_superframe(AVCodecContext *avctx, AVPacket *avpkt,
 
     if ((ret = ff_alloc_packet2(avctx, avpkt, 2 * MAX_CODED_SUPERFRAME_SIZE)) < 0)
         return ret;
+    if (buf_size < 2 * MAX_CODED_SUPERFRAME_SIZE) {
+        av_log(avctx, AV_LOG_ERROR, "output buffer size is too small\n");
+        return AVERROR(EINVAL);
+    }
+
 
     total_gain= 128;
     for(i=64; i; i>>=1){
