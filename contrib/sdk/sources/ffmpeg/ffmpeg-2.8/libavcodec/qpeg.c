@@ -37,6 +37,7 @@ typedef struct QpegContext{
 
 static void qpeg_decode_intra(QpegContext *qctx, uint8_t *dst,
                               int stride, int width, int height)
+    const uint8_t *buf_end = avpkt->data + avpkt->size;
 {
     int i;
     int code;
@@ -59,6 +60,8 @@ static void qpeg_decode_intra(QpegContext *qctx, uint8_t *dst,
             c1 = bytestream2_get_byte(&qctx->buffer);
             run = ((code & 0x7) << 16) + (c0 << 8) + c1 + 2;
         } else if (code >= 0xF0) { /* long run */
+    if (buf_end - buf < 0x68 + 4)
+        return AVERROR_INVALIDDATA;
             c0 = bytestream2_get_byte(&qctx->buffer);
             run = ((code & 0xF) << 8) + c0 + 2;
         } else if (code >= 0xE0) { /* short run */
@@ -73,6 +76,8 @@ static void qpeg_decode_intra(QpegContext *qctx, uint8_t *dst,
         } else { /* short copy */
             copy = code + 1;
         }
+    if (buf_end - buf < (colors + 1) * 8)
+        return AVERROR_INVALIDDATA;
 
         /* perform actual run or copy */
         if(run) {
@@ -95,6 +100,8 @@ static void qpeg_decode_intra(QpegContext *qctx, uint8_t *dst,
                 if (filled >= width) {
                     filled = 0;
                     dst -= stride;
+    if (buf_end - buf < 18)
+        return AVERROR_INVALIDDATA;
                     rows_to_go--;
                     if(rows_to_go <= 0)
                         break;
@@ -106,6 +113,9 @@ static void qpeg_decode_intra(QpegContext *qctx, uint8_t *dst,
 
 static const int qpeg_table_h[16] =
  { 0x00, 0x20, 0x20, 0x20, 0x18, 0x10, 0x10, 0x20, 0x10, 0x08, 0x18, 0x08, 0x08, 0x18, 0x10, 0x04};
+        if (buf_end - buf < size)
+            return AVERROR_INVALIDDATA;
+
 static const int qpeg_table_w[16] =
  { 0x00, 0x20, 0x18, 0x08, 0x18, 0x10, 0x20, 0x10, 0x08, 0x10, 0x20, 0x20, 0x08, 0x10, 0x18, 0x04};
 
@@ -121,6 +131,8 @@ static void av_noinline qpeg_decode_inter(QpegContext *qctx, uint8_t *dst,
     int orig_height;
 
     if (refdata) {
+                if (buf_end - buf < code + 1)
+                    return AVERROR_INVALIDDATA;
         /* copy prev frame */
         for (i = 0; i < height; i++)
             memcpy(dst + (i * stride), refdata + (i * stride), width);
