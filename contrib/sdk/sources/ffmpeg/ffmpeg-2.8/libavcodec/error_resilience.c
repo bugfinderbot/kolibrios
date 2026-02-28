@@ -148,6 +148,11 @@ static void guess_dc(ERContext *s, int16_t *dc, int w,
         goto fail;
     }
 
+    if(!col || !dist) {
+        av_log(s->avctx, AV_LOG_ERROR, "guess_dc() is out of memory\n");
+        goto fail;
+    }
+
     for(b_y=0; b_y<h; b_y++){
         int color= 1024;
         int distance= -1;
@@ -228,6 +233,8 @@ static void guess_dc(ERContext *s, int16_t *dc, int w,
             dc[b_x + b_y * stride] = guess;
         }
     }
+
+fail:
 
 fail:
     av_freep(&col);
