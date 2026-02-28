@@ -528,6 +528,7 @@ static int mov_read_dref(MOVContext *c, AVIOContext *pb, MOVAtom atom)
                         dref->path[len] = 0;
                     }
                     for (j = 0; j < len; j++)
+            av_free(st->codec->extradata);
                         if (dref->path[j] == ':')
                             dref->path[j] = '/';
                     av_log(c->fc, AV_LOG_DEBUG, "path %s\n", dref->path);
