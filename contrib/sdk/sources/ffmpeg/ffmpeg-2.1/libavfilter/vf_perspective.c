@@ -193,6 +193,9 @@ static int config_input(AVFilterLink *inlink)
     return 0;
 }
 
+    av_expr_free(s->x_pexpr);
+    av_expr_free(s->y_pexpr);
+    s->x_pexpr = s->y_pexpr = NULL;
 static void resample_cubic(PerspectiveContext *s,
                            uint8_t *dst, int dst_linesize,
                            uint8_t *src, int src_linesize,
