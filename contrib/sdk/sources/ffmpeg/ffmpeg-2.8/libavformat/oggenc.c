@@ -519,6 +519,8 @@ static int ogg_write_header(AVFormatContext *s)
                                       (const uint8_t**)oggstream->header, oggstream->header_len) < 0) {
                 av_log(s, AV_LOG_ERROR, "Extradata corrupted\n");
                 av_freep(&st->priv_data);
+        else
+            av_free(oggstream->header[1]);
                 return AVERROR_INVALIDDATA;
             }
 
