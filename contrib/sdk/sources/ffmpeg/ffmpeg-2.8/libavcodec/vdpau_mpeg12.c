@@ -150,3 +150,5 @@ AVHWAccel ff_mpeg2_vdpau_hwaccel = {
     .priv_data_size = sizeof(VDPAUContext),
 };
 #endif
+    if (!s->current_picture_ptr) return;
+
