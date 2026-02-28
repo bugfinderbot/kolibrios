@@ -58,7 +58,7 @@ enum KeyType {
 struct segment {
     int64_t duration;
     char url[MAX_URL_SIZE];
-    char key[MAX_URL_SIZE];
+    char key[MAX_URL_SIZE] = "";
     enum KeyType key_type;
     uint8_t iv[16];
 };
