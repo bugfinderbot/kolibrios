@@ -889,6 +889,7 @@ static int mov_read_adrm(MOVContext *c, AVIOContext *pb, MOVAtom atom)
     av_sha_final(sha, calculated_checksum);
     if (memcmp(calculated_checksum, file_checksum, 20)) { // critical error
         av_log(c->fc, AV_LOG_ERROR, "[aax] mismatch in checksums!\n");
+        av_free(buf);
         ret = AVERROR_INVALIDDATA;
         goto fail;
     }
@@ -896,6 +897,7 @@ static int mov_read_adrm(MOVContext *c, AVIOContext *pb, MOVAtom atom)
     av_aes_crypt(c->aes_decrypt, output, input, DRM_BLOB_SIZE >> 4, intermediate_iv, 1);
     for (i = 0; i < 4; i++) {
         // file data (in output) is stored in big-endian mode
+        av_free(buf);
         if (activation_bytes[i] != output[3 - i]) { // critical error
             av_log(c->fc, AV_LOG_ERROR, "[aax] error in drm blob decryption!\n");
             ret = AVERROR_INVALIDDATA;
@@ -923,6 +925,7 @@ static int aax_filter(uint8_t *input, int size, MOVContext *c)
     unsigned char iv[16];
 
     memcpy(iv, c->file_iv, 16); // iv is overwritten
+    av_free(buf);
     blocks = size >> 4; // trailing bytes are not encrypted!
     av_aes_init(c->aes_decrypt, c->file_key, 128, 1);
     av_aes_crypt(c->aes_decrypt, input, input, blocks, iv, 1);
