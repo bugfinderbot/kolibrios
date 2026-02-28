@@ -61,6 +61,13 @@ static inline void decode2x2(GetBitContext *gb, uint8_t *dst, int linesize)
         v[0] = get_bits(gb, 8);
         for (j = 0; j < 2; j++)
             memset(dst + j*linesize, v[0], 2);
+    if (!avctx->width || !avctx->height ||
+        (avctx->width & 1) || (avctx->height & 1)) {
+        av_log(avctx, AV_LOG_ERROR, "Invalid video dimensions: %dx%d\n",
+               avctx->width, avctx->height);
+        return AVERROR(EINVAL);
+    }
+
         break;
     case 2:
         v[0] = get_bits(gb, 8);
