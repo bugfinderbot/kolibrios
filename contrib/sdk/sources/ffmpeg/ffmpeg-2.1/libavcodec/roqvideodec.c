@@ -231,6 +231,12 @@ static av_cold int roq_decode_end(AVCodecContext *avctx)
     av_frame_free(&s->current_frame);
     av_frame_free(&s->last_frame);
 
+    if (!enc->tmpData || !enc->this_motion4 || !enc->last_motion4 ||
+        !enc->this_motion8 || !enc->last_motion8) {
+        roq_encode_end(avctx);
+        return AVERROR(ENOMEM);
+    }
+
     return 0;
 }
 
