@@ -77,3 +77,5 @@ AVInputFormat ff_boa_demuxer = {
     .read_packet    = read_packet,
     .flags          = AVFMT_GENERIC_INDEX,
 };
+    if (ret < 0)
+        return ret;
