@@ -62,6 +62,9 @@ typedef struct SchroDecoderParams {
     FFSchroQueue dec_frame_queue;
 
     /** end of sequence signalled */
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
     int eos_signalled;
 
     /** end of sequence pulled */
