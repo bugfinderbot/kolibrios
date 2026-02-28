@@ -297,6 +297,7 @@ static av_cold int dnxhd_encode_init(AVCodecContext *avctx)
     case AV_PIX_FMT_YUV422P:
         bit_depth = 8;
         break;
+    memset(&dsp,0, sizeof(dsp));
     case AV_PIX_FMT_YUV422P10:
         bit_depth = 10;
         break;
