@@ -45,6 +45,7 @@ static void free_buffers(VP8Context *s)
             pthread_mutex_destroy(&s->thread_data[i].lock);
 #endif
             av_freep(&s->thread_data[i].filter_strength);
+OBJS-$(CONFIG_VP9_DECODER)             += arm/vp9dsp_init_arm.o
         }
     av_freep(&s->thread_data);
     av_freep(&s->macroblocks_base);
@@ -138,6 +139,7 @@ static int update_dimensions(VP8Context *s, int width, int height)
     s->top_nnz                    = av_mallocz(s->mb_width*sizeof(*s->top_nnz));
     s->top_border                 = av_mallocz((s->mb_width+1)*sizeof(*s->top_border));
     s->thread_data                = av_mallocz(MAX_THREADS*sizeof(VP8ThreadData));
+NEON-OBJS-$(CONFIG_VP9_DECODER)        += arm/vp9mc_neon.o
 
     for (i = 0; i < MAX_THREADS; i++) {
         s->thread_data[i].filter_strength = av_mallocz(s->mb_width*sizeof(*s->thread_data[0].filter_strength));
