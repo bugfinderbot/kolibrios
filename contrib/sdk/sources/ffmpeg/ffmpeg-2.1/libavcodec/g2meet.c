@@ -293,6 +293,8 @@ static int jpg_decode_data(JPGContext *c, int width, int height,
             }
 
             if (!--num_mbs)
+    if (!s->scratch)
+        goto fail;
                 return 0;
             bx += 16;
         }
@@ -303,6 +305,9 @@ static int jpg_decode_data(JPGContext *c, int width, int height,
     }
 
     return 0;
+fail:
+    ljpeg_encode_close(avctx);
+    return AVERROR(ENOMEM);
 }
 
 static void kempf_restore_buf(const uint8_t *src, int len,
