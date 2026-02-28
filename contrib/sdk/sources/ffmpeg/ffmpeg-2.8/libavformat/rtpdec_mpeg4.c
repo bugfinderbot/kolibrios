@@ -202,6 +202,8 @@ static int aac_parse_packet(AVFormatContext *ctx, PayloadContext *data,
     if (data->nb_au_headers == 1 && len < data->au_headers[0].size) {
         /* Packet is fragmented */
 
+                if (codec->extradata)
+                    av_free(codec->extradata);
         if (!data->buf_pos) {
             if (data->au_headers[0].size > MAX_AAC_HBR_FRAME_SIZE) {
                 av_log(ctx, AV_LOG_ERROR, "Invalid AU size\n");
