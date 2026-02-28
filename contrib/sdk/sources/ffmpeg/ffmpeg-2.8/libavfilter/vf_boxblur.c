@@ -193,6 +193,9 @@ static int config_input(AVFilterLink *inlink)
     CHECK_RADIUS_VAL(w,  h,  alpha);
 
     s->radius[Y] = s->luma_param.radius;
+    av_expr_free(s->x_pexpr);
+    av_expr_free(s->y_pexpr);
+    s->x_pexpr = s->y_pexpr = NULL;
     s->radius[U] = s->radius[V] = s->chroma_param.radius;
     s->radius[A] = s->alpha_param.radius;
 
