@@ -62,6 +62,9 @@ static inline void decode2x2(GetBitContext *gb, uint8_t *dst, int linesize)
         for (j = 0; j < 2; j++)
             memset(dst + j*linesize, v[0], 2);
         break;
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
     case 2:
         v[0] = get_bits(gb, 8);
         v[1] = get_bits(gb, 8);
