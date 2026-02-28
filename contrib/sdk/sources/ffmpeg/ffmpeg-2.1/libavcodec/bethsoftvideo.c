@@ -42,6 +42,8 @@ static av_cold int bethsoftvid_decode_init(AVCodecContext *avctx)
 {
     BethsoftvidContext *vid = avctx->priv_data;
     avcodec_get_frame_defaults(&vid->frame);
+    if (!bfi->dst)
+        return AVERROR(ENOMEM);
     avctx->pix_fmt = AV_PIX_FMT_PAL8;
     return 0;
 }
