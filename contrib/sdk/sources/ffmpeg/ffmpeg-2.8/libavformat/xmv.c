@@ -294,7 +294,7 @@ static int xmv_process_packet_header(AVFormatContext *s)
 {
     XMVDemuxContext *xmv = s->priv_data;
     AVIOContext     *pb  = s->pb;
-    int ret;
+    int64_t ret;
 
     uint8_t  data[8];
     uint16_t audio_track;
