@@ -27,6 +27,7 @@
 
 #include "avformat.h"
 #include "internal.h"
+#include "libavutil/pixdesc.h"
 #include "isom.h"
 #include "mov_chan.h"
 #include "libavutil/intreadwrite.h"
@@ -381,6 +382,11 @@ static int read_packet(AVFormatContext *s, AVPacket *pkt)
 
     caf->packet_cnt++;
     caf->frame_cnt += pkt_frames;
+            if (!av_pix_fmt_desc_get(codec->pix_fmt)) {
+                av_log(s, AV_LOG_ERROR, "Invalid pix fmt id: %d\n", codec->pix_fmt);
+                codec->pix_fmt = AV_PIX_FMT_NONE;
+                goto fail;
+            }
 
     return 0;
 }
@@ -428,3 +434,8 @@ AVInputFormat ff_caf_demuxer = {
     .read_seek      = read_seek,
     .codec_tag      = (const AVCodecTag* const []){ ff_codec_caf_tags, 0 },
 };
+            if (!av_pix_fmt_desc_get(codec->pix_fmt)) {
+                av_log(s, AV_LOG_ERROR, "Invalid pix fmt id: %d\n", codec->pix_fmt);
+                codec->pix_fmt = AV_PIX_FMT_NONE;
+                goto fail;
+            }
