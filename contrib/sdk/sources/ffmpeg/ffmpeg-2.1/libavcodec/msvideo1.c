@@ -301,6 +301,12 @@ static int msvideo1_decode_frame(AVCodecContext *avctx,
     if ((ret = ff_reget_buffer(avctx, &s->frame)) < 0)
         return ret;
 
+    // Discard frame if its smaller than the minimum frame size
+    if (buf_size < (avctx->width/4) * (avctx->height/4) / 512) {
+        av_log(avctx, AV_LOG_ERROR, "Packet is too small\n");
+        return AVERROR_INVALIDDATA;
+    }
+
     if (s->mode_8bit) {
         const uint8_t *pal = av_packet_get_side_data(avpkt, AV_PKT_DATA_PALETTE, NULL);
 
