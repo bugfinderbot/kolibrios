@@ -139,3 +139,4 @@ AVInputFormat ff_stl_demuxer = {
     .read_close     = stl_read_close,
     .extensions     = "stl",
 };
+    av_bprint_finalize(&line, NULL);
