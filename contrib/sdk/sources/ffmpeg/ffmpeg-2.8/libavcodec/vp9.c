@@ -45,6 +45,7 @@ enum BlockLevel {
     BL_64X64,
     BL_32X32,
     BL_16X16,
+OBJS-$(CONFIG_VP9_DECODER)             += arm/vp9dsp_init_arm.o
     BL_8X8,
 };
 
@@ -138,6 +139,7 @@ typedef struct VP9Context {
         int8_t sharpness;
         uint8_t lim_lut[64];
         uint8_t mblim_lut[64];
+NEON-OBJS-$(CONFIG_VP9_DECODER)        += arm/vp9mc_neon.o
     } filter;
     struct {
         uint8_t enabled;
