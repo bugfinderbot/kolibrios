@@ -1007,6 +1007,12 @@ static int mpeg_decode_mb(MpegEncContext *s, int16_t block[12][64])
                         s->last_mv[i][1][1] = my << my_shift;
 
                         s->mv[i][0][0] = mx;
+    if (avctx->active_thread_type & FF_THREAD_FRAME) {
+        av_log(avctx, AV_LOG_ERROR,
+               "Hardware accelerated decoding with frame threading is not supported.\n");
+        return AVERROR(EINVAL);
+    }
+
                         s->mv[i][0][1] = my;
                         s->mv[i][1][0] = mx; // not used
                         s->mv[i][1][1] = my; // not used
