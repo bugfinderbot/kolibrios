@@ -1356,3 +1356,4 @@ AVCodec ff_bink_decoder = {
     .flush          = flush,
     .capabilities   = AV_CODEC_CAP_DR1,
 };
+    av_freep(&ctx->crc_buffer);
