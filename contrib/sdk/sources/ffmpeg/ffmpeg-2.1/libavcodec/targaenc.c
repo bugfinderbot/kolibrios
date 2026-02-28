@@ -80,10 +80,6 @@ static int targa_encode_frame(AVCodecContext *avctx, AVPacket *pkt,
     int bpp, picsize, datasize = -1, ret, i;
     uint8_t *out;
 
-    if(avctx->width > 0xffff || avctx->height > 0xffff) {
-        av_log(avctx, AV_LOG_ERROR, "image dimensions too large\n");
-        return AVERROR(EINVAL);
-    }
     picsize = avpicture_get_size(avctx->pix_fmt, avctx->width, avctx->height);
     if ((ret = ff_alloc_packet2(avctx, pkt, picsize + 45)) < 0)
         return ret;
@@ -157,6 +153,11 @@ static int targa_encode_frame(AVCodecContext *avctx, AVPacket *pkt,
     else datasize = targa_encode_normal(out, p, bpp, avctx->width, avctx->height);
 
     out += datasize;
+
+    if (avctx->width > 0xffff || avctx->height > 0xffff) {
+        av_log(avctx, AV_LOG_ERROR, "image dimensions too large\n");
+        return AVERROR(EINVAL);
+    }
 
     /* The standard recommends including this section, even if we don't use
      * any of the features it affords. TODO: take advantage of the pixel
