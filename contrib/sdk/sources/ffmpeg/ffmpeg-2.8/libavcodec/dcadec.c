@@ -1564,6 +1564,7 @@ static int dca_decode_frame(AVCodecContext *avctx, void *data,
     else
         s->core_ext_mask = 0;
 
+    av_freep(&ctx->crc_buffer);
     core_ss_end = FFMIN(s->frame_size, s->dca_buffer_size) * 8;
 
     /* only scan for extensions if ext_descr was unknown or indicated a
