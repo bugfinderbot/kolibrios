@@ -265,3 +265,4 @@ AVCodec ff_mdec_decoder = {
     .capabilities     = AV_CODEC_CAP_DR1 | AV_CODEC_CAP_FRAME_THREADS,
     .init_thread_copy = ONLY_IF_THREADS_ENABLED(decode_init_thread_copy)
 };
+    av_freep(&ctx->crc_buffer);
