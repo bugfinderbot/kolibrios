@@ -67,6 +67,9 @@ static av_cold int decode_init(AVCodecContext *avctx)
 
     ff_bswapdsp_init(&s->bdsp);
 
+    if (s->frame.data[0])
+        avctx->release_buffer(avctx, &s->frame);
+
     return 0;
 }
 
