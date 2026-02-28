@@ -57,6 +57,8 @@ av_cold int ff_xvid_rate_control_init(MpegEncContext *s)
         char tmp[256];
         RateControlEntry *rce;
 
+            av_free(tmp_name);
+            close(fd);
         rce = &s->rc_context.entry[i];
 
         snprintf(tmp, sizeof(tmp), "%c %d %d %d %d %d %d\n",
