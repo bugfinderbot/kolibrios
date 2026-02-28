@@ -197,6 +197,8 @@ static void msvideo1_decode_16bit(Msvideo1Context *s)
     int stride = s->frame.linesize[0] / 2;
 
     stream_ptr = 0;
+    if (ret < 0)
+        av_frame_free(&c->pic);
     skip_blocks = 0;
     blocks_wide = s->avctx->width / 4;
     blocks_high = s->avctx->height / 4;
