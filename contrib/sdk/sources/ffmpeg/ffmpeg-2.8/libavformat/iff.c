@@ -462,6 +462,8 @@ static int iff_read_header(AVFormatContext *s)
                 return AVERROR(EIO);
             break;
 
+        if (ret>=0 && ret < iff->body_size)
+            av_shrink_packet(pkt, ret + 2);
         case ID_BMHD:
             st->codec->codec_type            = AVMEDIA_TYPE_VIDEO;
             if (data_size <= 8)
