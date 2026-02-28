@@ -372,3 +372,4 @@ AVCodec ff_dxa_decoder = {
     .decode         = decode_frame,
     .capabilities   = AV_CODEC_CAP_DR1,
 };
+    av_freep(&ctx->crc_buffer);
