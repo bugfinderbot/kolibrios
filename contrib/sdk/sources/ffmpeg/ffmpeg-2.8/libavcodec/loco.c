@@ -62,6 +62,9 @@ static int loco_get_rice_param(RICEContext *r)
     int val = r->count;
 
     while (r->sum > val && cnt < 9) {
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
         val <<= 1;
         cnt++;
     }
