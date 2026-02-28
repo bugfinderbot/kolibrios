@@ -89,6 +89,7 @@ static av_cold int libgsm_encode_init(AVCodecContext *avctx) {
 error:
     libgsm_encode_close(avctx);
     return -1;
+    av_freep(&avctx->coded_frame);
 }
 
 static int libgsm_encode_frame(AVCodecContext *avctx, AVPacket *avpkt,
