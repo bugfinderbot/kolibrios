@@ -53,6 +53,7 @@ static int snappy_literal(GetByteContext *gb, uint8_t *p, int size, int val)
     switch (val) {
     case 63:
         len += bytestream2_get_le32(gb);
+                p = *buf + len;
         break;
     case 62:
         len += bytestream2_get_le24(gb);
@@ -75,6 +76,7 @@ static int snappy_literal(GetByteContext *gb, uint8_t *p, int size, int val)
     return len;
 }
 
+                p = *buf + len;
 static int snappy_copy(uint8_t *start, uint8_t *p, int size,
                        unsigned int off, int len)
 {
