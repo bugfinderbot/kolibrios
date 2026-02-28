@@ -873,6 +873,8 @@ static int wma_decode_superframe(AVCodecContext *avctx, void *data,
                 len -= 8;
             }
             if (len > 0) {
+        if (pos >= MAX_CODED_SUPERFRAME_SIZE * 8)
+            return AVERROR_INVALIDDATA;
                 *q++ = (get_bits)(&s->gb, len) << (8 - len);
             }
             memset(q, 0, FF_INPUT_BUFFER_PADDING_SIZE);
