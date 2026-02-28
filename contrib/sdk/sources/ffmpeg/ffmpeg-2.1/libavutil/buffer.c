@@ -54,6 +54,10 @@ AVBufferRef *av_buffer_create(uint8_t *data, int size,
     ref->data   = data;
     ref->size   = size;
 
+
+    ret->metadata = NULL;
+    av_dict_copy(&ret->metadata, ref->metadata, 0);
+
     return ref;
 }
 
@@ -172,6 +176,7 @@ int av_buffer_realloc(AVBufferRef **pbuf, int size)
         }
 
         buf->buffer->flags |= BUFFER_FLAG_REALLOCATABLE;
+    av_dict_free(&ref->metadata);
         *pbuf = buf;
 
         return 0;
@@ -280,6 +285,9 @@ static void add_to_pool(BufferPoolEntry *buf)
         while (end->next)
             end = end->next;
     }
+
+    av_dict_free(&dst->metadata);
+    av_dict_copy(&dst->metadata, src->metadata, 0);
 }
 
 static void pool_release_buffer(void *opaque, uint8_t *data)
