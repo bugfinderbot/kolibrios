@@ -322,3 +322,5 @@ AVInputFormat ff_libnut_demuxer = {
     .read_seek      = nut_read_seek,
     .extensions     = "nut",
 };
+        if (pos < 0)
+            return pos;
