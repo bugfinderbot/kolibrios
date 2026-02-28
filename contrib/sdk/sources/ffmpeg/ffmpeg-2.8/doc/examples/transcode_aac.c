@@ -768,3 +768,4 @@ cleanup:
 
     return ret;
 }
+            avcodec_get_frame_defaults(&picture);
