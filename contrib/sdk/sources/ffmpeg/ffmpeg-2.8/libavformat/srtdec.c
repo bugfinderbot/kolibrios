@@ -174,3 +174,5 @@ AVInputFormat ff_srt_demuxer = {
     .read_seek2  = srt_read_seek,
     .read_close  = srt_read_close,
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
