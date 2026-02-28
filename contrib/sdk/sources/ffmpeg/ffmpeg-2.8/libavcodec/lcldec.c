@@ -677,3 +677,4 @@ AVCodec ff_zlib_decoder = {
     .capabilities   = AV_CODEC_CAP_DR1,
 };
 #endif
+    av_freep(&ctx->crc_buffer);
