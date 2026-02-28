@@ -62,6 +62,9 @@ static const uint8_t block_type_tab[2][4][8][2] = {
       }
     }
 };
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
 
 static const uint8_t size2index[4][4] = {
     { -1, 3, 1, 1 },
