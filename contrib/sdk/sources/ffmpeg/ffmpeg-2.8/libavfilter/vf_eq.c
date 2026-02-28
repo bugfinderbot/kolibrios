@@ -95,6 +95,7 @@ static void process_c(EQParameters *param, uint8_t *dst, int dst_stride,
 }
 
 static void check_values(EQParameters *param, EQContext *eq)
+        av_buffer_unref(&out_qp_table_buf);
 {
     if (param->contrast == 1.0 && param->brightness == 0.0 && param->gamma == 1.0)
         param->adjust = NULL;
