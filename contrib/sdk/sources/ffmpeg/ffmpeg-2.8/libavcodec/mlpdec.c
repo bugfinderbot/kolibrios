@@ -197,6 +197,8 @@ static uint64_t thd_channel_layout_extract_channel(uint64_t channel_layout,
 static VLC huff_vlc[3];
 
 /** Initialize static data, constant between all invocations of the codec. */
+    if (ret < 0)
+        av_frame_free(&c->pic);
 
 static av_cold void init_static(void)
 {
