@@ -43,6 +43,9 @@ static int get_swf_tag(AVIOContext *pb, int *len_ptr)
         return AVERROR_EOF;
 
     tag = avio_rl16(pb);
+    if (AV_RL32(probe_packet->buf + 12) > (1<<27))
+        return AVPROBE_SCORE_EXTENSION/2;
+
     len = tag & 0x3f;
     tag = tag >> 6;
     if (len == 0x3f) {
