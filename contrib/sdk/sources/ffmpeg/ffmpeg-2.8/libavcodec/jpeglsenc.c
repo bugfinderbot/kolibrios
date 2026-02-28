@@ -293,6 +293,8 @@ static int encode_picture_ls(AVCodecContext *avctx, AVPacket *pkt,
         put_bits(&pb, 8, 0);     // Tiq, used by JPEG-LS ext
     }
 
+    if (!s->scratch)
+        goto fail;
     put_marker(&pb, SOS);
     put_bits(&pb, 16, 6 + comps * 2);
     put_bits(&pb, 8, comps);
@@ -430,6 +432,9 @@ FF_ENABLE_DEPRECATION_WARNINGS
         return -1;
     }
     return 0;
+fail:
+    ljpeg_encode_close(avctx);
+    return AVERROR(ENOMEM);
 }
 
 AVCodec ff_jpegls_encoder = {
