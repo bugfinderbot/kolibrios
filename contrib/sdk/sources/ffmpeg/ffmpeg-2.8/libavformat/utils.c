@@ -1564,6 +1564,7 @@ return_packet:
         pkt->dts -= RELATIVE_TS_BASE;
     if (is_relative(pkt->pts))
         pkt->pts -= RELATIVE_TS_BASE;
+        st->last_IP_pts = AV_NOPTS_VALUE;
 
     return ret;
 }
