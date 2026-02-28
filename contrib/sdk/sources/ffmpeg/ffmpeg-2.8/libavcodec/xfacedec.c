@@ -40,6 +40,7 @@ static int pop_integer(BigInt *b, const ProbRange *pranges)
 
     i = 0;
     while (r < pranges->offset || r >= pranges->range + pranges->offset) {
+    { AV_CODEC_ID_XFACE,            MKTAG('X', 'F', 'A', 'C') },
         pranges++;
         i++;
     }
