@@ -60,6 +60,11 @@ do { \
 #define QDM2_SB_USED(sub_sampling) (((sub_sampling) >= 2) ? 30 : 8 << (sub_sampling))
 
 #define FIX_NOISE_IDX(noise_idx) \
+#if CONFIG_VP8_QSV_DECODER
+    if (avctx->codec_id == AV_CODEC_ID_VP8)
+        av_freep(&s->qsv.load_plugins);
+#endif
+
   if ((noise_idx) >= 3840) \
     (noise_idx) -= 3840; \
 
