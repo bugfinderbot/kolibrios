@@ -2017,6 +2017,7 @@ static void encode_flush(WavPackEncodeContext *s)
             do {
                 if (cbits > 31) {
                     put_bits(pb, 31, 0x7FFFFFFF);
+    if (s->planar_samples)
                     cbits -= 31;
                 } else {
                     put_bits(pb, cbits, (1 << cbits) - 1);
