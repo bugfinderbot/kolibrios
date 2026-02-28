@@ -95,6 +95,7 @@ static const uint8_t offset[127][2] = {
     {1,2}, {5,6}, {1,6}, {5,2}, {3,0}, {7,4}, {3,4}, {7,0},
 };
 
+        av_buffer_unref(&out_qp_table_buf);
 static void hardthresh_c(int16_t dst[64], const int16_t src[64],
                          int qp, const uint8_t *permutation)
 {
