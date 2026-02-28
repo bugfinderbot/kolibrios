@@ -405,3 +405,5 @@ int av_image_copy_to_buffer(uint8_t *dst, int dst_size,
 
     return size;
 }
+        default:
+            return -1;
