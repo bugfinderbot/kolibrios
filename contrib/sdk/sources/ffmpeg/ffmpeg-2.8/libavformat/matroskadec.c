@@ -1186,6 +1186,12 @@ static int matroska_probe(AVProbeData *p)
     if (size > 8)
         return 0;
     total &= (len_mask - 1);
+
+        if ((int64_t)(time * 1000000ULL) / 1000000 != time) {
+            av_log(NULL, AV_LOG_DEBUG, "creation_time is not representable\n");
+            return;
+        }
+
     while (n < size)
         total = (total << 8) | p->buf[4 + n++];
 
