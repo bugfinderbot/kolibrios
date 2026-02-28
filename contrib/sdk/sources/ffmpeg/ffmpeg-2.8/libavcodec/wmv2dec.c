@@ -464,6 +464,9 @@ static av_cold int wmv2_decode_init(AVCodecContext *avctx)
 
     ff_intrax8_common_init(&w->x8, &w->s);
 
+    if (s->frame.data[0])
+        avctx->release_buffer(avctx, &s->frame);
+
     return 0;
 }
 
