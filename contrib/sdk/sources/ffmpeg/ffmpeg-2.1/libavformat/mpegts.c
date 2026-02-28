@@ -334,6 +334,13 @@ static void write_section_data(AVFormatContext *s, MpegTSFilter *tss1,
 
     if (is_start) {
         memcpy(tss->section_buf, buf, buf_size);
+    else if (filter->type == MPEGTS_PES) {
+        /* referenced private data will be freed later in
+         * av_close_input_stream */
+        if (!((PESContext *)filter->u.pes_filter.opaque)->st) {
+            av_freep(&filter->u.pes_filter.opaque);
+        }
+    }
         tss->section_index = buf_size;
         tss->section_h_size = -1;
         tss->end_of_section_reached = 0;
