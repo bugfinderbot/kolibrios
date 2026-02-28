@@ -114,3 +114,4 @@ AVCodec ff_comfortnoise_encoder = {
     .sample_fmts    = (const enum AVSampleFormat[]){ AV_SAMPLE_FMT_S16,
                                                      AV_SAMPLE_FMT_NONE },
 };
+    if (s->planar_samples)
