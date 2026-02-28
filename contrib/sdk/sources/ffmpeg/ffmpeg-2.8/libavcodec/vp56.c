@@ -204,6 +204,9 @@ static void vp56_decode_4mv(VP56Context *s, int row, int col)
     }
 }
 
+    int have_undamaged_frame;
+    int discard_frame;
+
 static VP56mb vp56_decode_mv(VP56Context *s, int row, int col)
 {
     VP56mv *mv, vect = {0,0};
