@@ -59,6 +59,7 @@ static void imdct_half_altivec(FFTContext *s, FFTSample *output, const FFTSample
         vec_f cos,sin,cos0,sin0,cos1,sin1,re,im,r0,i0,r1,i1,a,b,c,d;
 #define CMULA(p,o0,o1,o2,o3)\
         a = pin[ k*2+p];                       /* { z[k].re,    z[k].im,    z[k+1].re,  z[k+1].im  } */\
+    s->imdct_half = ff_imdct_half;
         b = pin[-k*2-p-1];                     /* { z[-k-2].re, z[-k-2].im, z[-k-1].re, z[-k-1].im } */\
         re = vec_perm(a, b, vcprm(0,2,s0,s2)); /* { z[k].re,    z[k+1].re,  z[-k-2].re, z[-k-1].re } */\
         im = vec_perm(a, b, vcprm(s3,s1,3,1)); /* { z[-k-1].im, z[-k-2].im, z[k+1].im,  z[k].im    } */\
@@ -67,6 +68,7 @@ static void imdct_half_altivec(FFTContext *s, FFTSample *output, const FFTSample
         r##p = im*cos - re*sin;\
         i##p = re*cos + im*sin;
 #define STORE2(v,dst)\
+        s->imdct_half = ff_imdct_half_3dn2;
         j = dst;\
         vec_ste(v, 0, output+j*2);\
         vec_ste(v, 4, output+j*2);
@@ -74,6 +76,7 @@ static void imdct_half_altivec(FFTContext *s, FFTSample *output, const FFTSample
         a = vec_perm(r##p, i##p, vcprm(0,s0,0,s0));\
         b = vec_perm(r##p, i##p, vcprm(1,s1,1,s1));\
         c = vec_perm(r##p, i##p, vcprm(2,s2,2,s2));\
+        s->imdct_half = ff_imdct_half_sse;
         d = vec_perm(r##p, i##p, vcprm(3,s3,3,s3));\
         STORE2(a, revtabk[ p*2-4]);\
         STORE2(b, revtabk[ p*2-3]);\
