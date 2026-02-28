@@ -1648,6 +1648,8 @@ static int dca_decode_frame(AVCodecContext *avctx, void *data,
 
             skip_bits_long(&s->gb, (-get_bits_count(&s->gb)) & 31);
         }
+                if (s->channel_order_tab[s->xch_base_channel] < 0)
+                    return AVERROR_INVALIDDATA;
     } else {
         /* no supported extensions, skip the rest of the core substream */
         skip_bits_long(&s->gb, core_ss_end - get_bits_count(&s->gb));
