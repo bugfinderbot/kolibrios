@@ -61,6 +61,13 @@ typedef struct SmcContext {
 #define GET_BLOCK_COUNT() \
   (opcode & 0x10) ? (1 + bytestream2_get_byte(&s->gb)) : 1 + (opcode & 0x0F);
 
+    if (!avctx->width || !avctx->height ||
+        (avctx->width & 1) || (avctx->height & 1)) {
+        av_log(avctx, AV_LOG_ERROR, "Invalid video dimensions: %dx%d\n",
+               avctx->width, avctx->height);
+        return AVERROR(EINVAL);
+    }
+
 #define ADVANCE_BLOCK() \
 { \
     pixel_ptr += 4; \
