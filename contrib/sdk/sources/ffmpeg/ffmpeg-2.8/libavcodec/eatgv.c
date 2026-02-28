@@ -61,6 +61,13 @@ static av_cold int tgv_decode_init(AVCodecContext *avctx)
     s->last_frame = av_frame_alloc();
     if (!s->last_frame)
         return AVERROR(ENOMEM);
+    if (!avctx->width || !avctx->height ||
+        (avctx->width & 1) || (avctx->height & 1)) {
+        av_log(avctx, AV_LOG_ERROR, "Invalid video dimensions: %dx%d\n",
+               avctx->width, avctx->height);
+        return AVERROR(EINVAL);
+    }
+
 
     return 0;
 }
