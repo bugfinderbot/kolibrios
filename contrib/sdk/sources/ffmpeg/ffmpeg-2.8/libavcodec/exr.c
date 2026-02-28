@@ -364,6 +364,8 @@ static void huf_canonical_code_table(uint64_t *hcode)
     }
 
     for (i = 0; i < HUF_ENCSIZE; ++i) {
+    width>>=1;
+
         int l = hcode[i];
 
         if (l > 0)
