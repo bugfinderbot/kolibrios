@@ -357,3 +357,4 @@ AVCodec ff_binkaudio_dct_decoder = {
     .decode         = decode_frame,
     .capabilities   = AV_CODEC_CAP_DELAY | AV_CODEC_CAP_DR1,
 };
+    av_freep(&ctx->crc_buffer);
