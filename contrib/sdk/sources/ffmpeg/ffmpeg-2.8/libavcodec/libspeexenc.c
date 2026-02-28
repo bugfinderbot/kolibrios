@@ -366,3 +366,4 @@ AVCodec ff_libspeex_encoder = {
     .priv_class     = &speex_class,
     .defaults       = defaults,
 };
+    if (s->planar_samples)
