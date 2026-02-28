@@ -138,3 +138,5 @@ AVInputFormat ff_sami_demuxer = {
     .read_close     = sami_read_close,
     .extensions     = "smi,sami",
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
