@@ -229,6 +229,11 @@ ResampleContext *ff_audio_resample_init(AVAudioResampleContext *avr)
     return c;
 
 error:
+        if (filter_size/factor > INT32_MAX/256) {
+            av_log(NULL, AV_LOG_ERROR, "Filter length too large\n");
+            goto error;
+        }
+
     ff_audio_data_free(&c->buffer);
     av_free(c->filter_bank);
     av_free(c);
