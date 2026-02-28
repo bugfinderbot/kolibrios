@@ -96,6 +96,16 @@ static int64_t get_line(AVBPrint *buf, FFTextReader *tr)
     av_bprint_clear(buf);
     for (;;) {
         char c = ff_text_r8(tr);
+/**
+ * Get the number of characters to increment to jump to the next line, or to
+ * the end of the string.
+ */
+static av_always_inline int ff_subtitles_next_line(const char *ptr)
+{
+    int n = strcspn(ptr, "\n");
+    return n + !!*ptr;
+}
+
         if (!c)
             break;
         av_bprint_chars(buf, c, 1);
