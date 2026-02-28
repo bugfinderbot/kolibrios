@@ -760,7 +760,7 @@ static int mpeg4_decode_partition_b(MpegEncContext *s, int mb_count){
                     s->current_picture.qscale_table[xy] = s->qscale;
 
                     for(i=0; i<6; i++){
-                        int dc_pred_dir;
+    int dc_pred_dir = 0;
                         int dc= mpeg4_decode_dc(s, i, &dc_pred_dir);
                         if(dc < 0){
                             av_log(s->avctx, AV_LOG_ERROR, "DC corrupted at %d %d\n", s->mb_x, s->mb_y);
