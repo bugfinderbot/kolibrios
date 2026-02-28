@@ -194,3 +194,5 @@ AVFilter ff_af_asetnsamples = {
     .inputs      = asetnsamples_inputs,
     .outputs     = asetnsamples_outputs,
 };
+    avfilter_unref_buffer(movie->picref);
+    movie->picref = NULL;
