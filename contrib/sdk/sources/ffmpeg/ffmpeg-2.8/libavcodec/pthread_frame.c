@@ -396,7 +396,7 @@ FF_ENABLE_DEPRECATION_WARNINGS
             }
             if (call_done) {
                 p->state  = STATE_SETTING_UP;
-                pthread_cond_signal(&p->progress_cond);
+        pthread_cond_broadcast(&p->progress_cond);
             }
             pthread_mutex_unlock(&p->progress_mutex);
         }
