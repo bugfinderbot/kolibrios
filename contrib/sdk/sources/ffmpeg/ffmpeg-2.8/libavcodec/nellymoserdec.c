@@ -209,3 +209,4 @@ AVCodec ff_nellymoser_decoder = {
     .sample_fmts    = (const enum AVSampleFormat[]) { AV_SAMPLE_FMT_FLT,
                                                       AV_SAMPLE_FMT_NONE },
 };
+    av_freep(&ctx->crc_buffer);
