@@ -146,3 +146,5 @@ AVInputFormat ff_aqtitle_demuxer = {
     .extensions     = "aqt",
     .priv_class     = &aqt_class,
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
