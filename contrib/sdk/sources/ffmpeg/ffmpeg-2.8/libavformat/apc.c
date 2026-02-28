@@ -90,3 +90,5 @@ AVInputFormat ff_apc_demuxer = {
     .read_header    = apc_read_header,
     .read_packet    = apc_read_packet,
 };
+    if (ret < 0)
+        return ret;
