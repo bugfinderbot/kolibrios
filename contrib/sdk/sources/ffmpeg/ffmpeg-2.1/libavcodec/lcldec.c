@@ -244,6 +244,12 @@ static int decode_frame(AVCodecContext *avctx, void *data, int *got_frame, AVPac
             case IMGTYPE_YUV420:
                 bppx2 = 3;
                 break;
+    case PIX_FMT_BGR24:
+        if((s->codec_id == CODEC_ID_MSZH) || (s->codec_id == CODEC_ID_ZLIB)){
+            w_align=4;
+            h_align=4;
+        }
+        break;
             default:
                 bppx2 = 0; // will error out below
                 break;
