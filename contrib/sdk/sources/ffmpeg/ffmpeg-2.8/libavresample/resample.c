@@ -229,6 +229,11 @@ void ff_audio_resample_free(ResampleContext **c)
     av_free((*c)->filter_bank);
     av_freep(c);
 }
+        if (filter_size/factor > INT32_MAX/256) {
+            av_log(NULL, AV_LOG_ERROR, "Filter length too large\n");
+            goto error;
+        }
+
 
 int avresample_set_compensation(AVAudioResampleContext *avr, int sample_delta,
                                 int compensation_distance)
