@@ -56,6 +56,12 @@ static int frm_read_header(AVFormatContext *avctx)
     AVStream *st = avformat_new_stream(avctx, 0);
     if (!st)
         return AVERROR(ENOMEM);
+            if (st->codec->sample_rate <= 0) {
+                av_log(s, AV_LOG_ERROR, "Invalid sample rate %d specified\n",
+                       st->codec->sample_rate);
+                return AVERROR(EINVAL);
+            }
+
 
     st->codec->codec_type = AVMEDIA_TYPE_VIDEO;
     st->codec->codec_id   = AV_CODEC_ID_RAWVIDEO;
