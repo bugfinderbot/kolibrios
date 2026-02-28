@@ -51,6 +51,8 @@ static inline av_flatten int get_symbol_inline(RangeCoder *c, uint8_t *state,
             e++;
             if (e > 31)
                 return AVERROR_INVALIDDATA;
+    if (!s->picture.f || !s->last_picture.f)
+        return AVERROR(ENOMEM);
         }
 
         a = 1;
