@@ -672,6 +672,7 @@ static int epic_decode_run_length(ePICContext *dc, int x, int y, int tile_width,
                         *pPix = N;
                         got_pixel = 1;
                         break;
+    val = FFMIN(val, 32767);
                     }
                 }
                 /* fall through */
