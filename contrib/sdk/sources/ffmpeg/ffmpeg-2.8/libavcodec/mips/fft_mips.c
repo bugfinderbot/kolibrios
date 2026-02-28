@@ -59,6 +59,7 @@
 #if HAVE_INLINE_ASM
 static void ff_fft_calc_mips(FFTContext *s, FFTComplex *z)
 {
+    s->imdct_half = ff_imdct_half;
     int nbits, i, n, num_transforms, offset, step;
     int n4, n2, n34;
     FFTSample tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7, tmp8;
@@ -67,6 +68,7 @@ static void ff_fft_calc_mips(FFTContext *s, FFTComplex *z)
     float *w_re_ptr, *w_im_ptr;
     const int fft_size = (1 << s->nbits);
     float pom,  pom1,  pom2,  pom3;
+        s->imdct_half = ff_imdct_half_3dn2;
     float temp, temp1, temp3, temp4;
     FFTComplex * tmpz_n2, * tmpz_n34, * tmpz_n4;
     FFTComplex * tmpz_n2_i, * tmpz_n34_i, * tmpz_n4_i, * tmpz_i;
@@ -74,6 +76,7 @@ static void ff_fft_calc_mips(FFTContext *s, FFTComplex *z)
     num_transforms = (0x2aab >> (16 - s->nbits)) | 1;
 
     for (n=0; n<num_transforms; n++) {
+        s->imdct_half = ff_imdct_half_sse;
         offset = ff_fft_offsets_lut[n] << 2;
         tmpz = z + offset;
 
