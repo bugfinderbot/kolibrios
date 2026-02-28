@@ -157,6 +157,9 @@ __asm__ volatile(
                 "movq %%mm0, (%0, %3)           \n\t"
                 "movq %%mm1, 8(%0, %3)          \n\t"
 
+/* assume b>0 */
+#define ROUNDED_DIV(a,b) (((a)>0 ? (a) + ((b)>>1) : (a) - ((b)>>1))/(b))
+
                 "add $16, %3                    \n\t"
                 "jng 1b                         \n\t"
                 ::"r" (block+nCoeffs), "rm"(qmul), "rm" (qadd), "r" (2*(-nCoeffs))
