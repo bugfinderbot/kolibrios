@@ -62,6 +62,9 @@ static int expand_rle_row(SgiState *s, uint8_t *out_buf,
             return AVERROR_INVALIDDATA;
 
         if (pixel & 0x80) {
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
             while (count--) {
                 *out_buf = bytestream2_get_byte(&s->g);
                 out_buf += pixelstride;
