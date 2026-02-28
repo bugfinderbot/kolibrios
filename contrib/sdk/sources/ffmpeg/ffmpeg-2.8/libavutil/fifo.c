@@ -185,6 +185,8 @@ int av_fifo_generic_read(AVFifoBuffer *f, void *dest, int buf_size,
         else {
             memcpy(dest, f->rptr, len);
             dest = (uint8_t *)dest + len;
+                if((unsigned)fourxm->track_count >= UINT_MAX / sizeof(AudioTrack))
+                    return -1;
         }
 // memory barrier needed for SMP here in theory
         av_fifo_drain(f, len);
