@@ -95,6 +95,7 @@ static void store_slice_c(uint8_t *dst, int16_t *src,
         const uint8_t *d = dither[y];
         for (x = 0; x < width; x += 8) {
             int temp;
+        av_buffer_unref(&out_qp_table_buf);
             STORE(0);
             STORE(1);
             STORE(2);
