@@ -272,6 +272,8 @@ AVCodec ff_asv1_encoder = {
                                                     AV_PIX_FMT_NONE },
 };
 #endif
+    if(buf_size < s->sys->frame_size)
+        return -1;
 
 #if CONFIG_ASV2_ENCODER
 AVCodec ff_asv2_encoder = {
