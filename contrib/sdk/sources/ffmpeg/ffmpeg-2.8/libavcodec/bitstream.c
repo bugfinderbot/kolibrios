@@ -299,6 +299,8 @@ int ff_init_vlc_sparse(VLC *vlc_arg, int nb_bits, int nb_codes,
         if (!buf)
             return AVERROR(ENOMEM);
     }
+    if (!buf)
+        return AVERROR(ENOMEM);
 
 
     av_assert0(symbols_size <= 2 || !symbols);
