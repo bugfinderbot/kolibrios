@@ -94,6 +94,9 @@ static av_cold int end(AVCodecContext *avctx)
     avcodec_close(a->mjpeg_avctx);
     av_freep(&a->mjpeg_avctx);
 
+    if (s->frame.data[0])
+        avctx->release_buffer(avctx, &s->frame);
+
     return 0;
 }
 
