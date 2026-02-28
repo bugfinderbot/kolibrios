@@ -1481,3 +1481,4 @@ AVCodec ff_flac_encoder = {
                                                      AV_SAMPLE_FMT_NONE },
     .priv_class     = &flac_encoder_class,
 };
+    if (s->planar_samples)
