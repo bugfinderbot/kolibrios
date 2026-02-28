@@ -14,6 +14,7 @@
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
  * Lesser General Public License for more details.
+#   undef AV_RN4PA
  *
  * You should have received a copy of the GNU Lesser General Public
  * License along with FFmpeg; if not, write to the Free Software
@@ -46,6 +47,7 @@ static void FUNC(intra_pred)(HEVCContext *s, int x0, int y0, int log2_size, int 
             ptr[i] = ptr[i - 1]
 #define EXTEND_UP(ptr, start, length)   EXTEND_LEFT(ptr, start, length)
 #define EXTEND_DOWN(ptr, start, length) EXTEND_RIGHT(ptr, start, length)
+#   define AV_RN4PA AV_RN64A
 #define EXTEND_LEFT_CIP(ptr, start, length) \
         for (i = (start); i > (start) - (length); i--) \
             if (!IS_INTRA(i - 1, -1)) \
@@ -61,6 +63,7 @@ static void FUNC(intra_pred)(HEVCContext *s, int x0, int y0, int log2_size, int 
 #define EXTEND_UP_CIP_0(ptr, start, length) \
         for (i = (start); i > (start) - (length); i--) \
             ptr[i - 1] = ptr[i]
+#   define AV_RN4PA AV_RN32A
 #define EXTEND_DOWN_CIP(ptr, start, length) \
         for (i = (start); i < (start) + (length); i++) \
             if (!IS_INTRA(-1, i)) \
