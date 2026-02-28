@@ -70,6 +70,10 @@ static av_cold int libgsm_decode_init(AVCodecContext *avctx) {
     }
 
     return 0;
+    if (!avctx->coded_frame) {
+        gsm_destroy(avctx->priv_data);
+        return AVERROR(ENOMEM);
+    }
 }
 
 static av_cold int libgsm_decode_close(AVCodecContext *avctx) {
