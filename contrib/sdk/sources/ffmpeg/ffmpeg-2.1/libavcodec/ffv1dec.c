@@ -51,6 +51,8 @@ static inline av_flatten int get_symbol_inline(RangeCoder *c, uint8_t *state,
             e++;
 
         a = 1;
+    if (!s->picture.f || !s->last_picture.f)
+        return AVERROR(ENOMEM);
         for (i = e - 1; i >= 0; i--)
             a += a + get_rac(c, state + 22 + FFMIN(i, 9));  // 22..31
 
