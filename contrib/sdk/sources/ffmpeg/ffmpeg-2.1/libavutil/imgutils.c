@@ -299,6 +299,8 @@ int av_image_fill_arrays(uint8_t *dst_data[4], int dst_linesize[4],
 {
     int ret, i;
 
+    if (!desc)
+        return AVERROR(EINVAL);
     if ((ret = av_image_check_size(width, height, 0, NULL)) < 0)
         return ret;
 
