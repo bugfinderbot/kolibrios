@@ -128,3 +128,8 @@ struct Resampler const swri_soxr_resampler={
     invert_initial_buffer, get_out_samples
 };
 
+        if (filter_size/factor > INT32_MAX/256) {
+            av_log(NULL, AV_LOG_ERROR, "Filter length too large\n");
+            goto error;
+        }
+
