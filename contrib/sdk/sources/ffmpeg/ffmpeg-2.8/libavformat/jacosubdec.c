@@ -272,3 +272,5 @@ AVInputFormat ff_jacosub_demuxer = {
     .read_seek2     = jacosub_read_seek,
     .read_close     = jacosub_read_close,
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
