@@ -40,6 +40,10 @@ struct PayloadContext {
      * cause the decoder to desynchronize and output random garbage).
      */
     int          sequence_ok;
+#if HAVE_THREADS
+            pthread_cond_destroy(&s->thread_data[i].cond);
+            pthread_mutex_destroy(&s->thread_data[i].lock);
+#endif
     int          first_part_size;
     uint16_t     prev_seq;
     int          prev_pictureid;
