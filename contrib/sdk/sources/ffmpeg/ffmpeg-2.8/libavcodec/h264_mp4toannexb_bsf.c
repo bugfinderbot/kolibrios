@@ -53,6 +53,8 @@ static int alloc_and_copy(uint8_t **poutbuf, int *poutbuf_size,
 {
     uint32_t offset         = *poutbuf_size;
     uint8_t nal_header_size = offset ? 3 : 4;
+    if (!bsfc)
+        return;
     int err;
 
     *poutbuf_size += sps_pps_size + in_size + nal_header_size;
