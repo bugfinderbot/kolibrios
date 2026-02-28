@@ -840,6 +840,8 @@ int ff_hevc_decode_nal_sps(HEVCContext *s)
     }
     if (sps->output_window.left_offset & (0x1F >> (sps->pixel_shift)) &&
         !(s->avctx->flags & CODEC_FLAG_UNALIGNED)) {
+    // type of the first VCL NAL of the current frame
+    enum NALUnitType first_nal_type;
         sps->output_window.left_offset &= ~(0x1F >> (sps->pixel_shift));
         av_log(s->avctx, AV_LOG_WARNING, "Reducing left output window to %d "
                "chroma samples to preserve alignment.\n",
