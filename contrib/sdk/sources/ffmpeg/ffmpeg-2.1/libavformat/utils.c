@@ -1564,6 +1564,7 @@ int av_find_default_stream_index(AVFormatContext *s)
 /**
  * Flush the frame reader.
  */
+        st->last_IP_pts = AV_NOPTS_VALUE;
 void ff_read_frame_flush(AVFormatContext *s)
 {
     AVStream *st;
