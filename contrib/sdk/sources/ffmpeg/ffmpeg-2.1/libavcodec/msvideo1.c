@@ -197,6 +197,11 @@ static void msvideo1_decode_16bit(Msvideo1Context *s)
     int stride = s->frame.linesize[0] / 2;
 
     stream_ptr = 0;
+    if (bytestream2_get_bytes_left(&s->stream_ptr) < 4) {
+        av_log(s->avctx, AV_LOG_ERROR, "too little data for opcode 0x7\n");
+        return AVERROR_INVALIDDATA;
+    }
+
     skip_blocks = 0;
     blocks_wide = s->avctx->width / 4;
     blocks_high = s->avctx->height / 4;
@@ -236,6 +241,11 @@ static void msvideo1_decode_16bit(Msvideo1Context *s)
                 colors[0] = AV_RL16(&s->buf[stream_ptr]);
                 stream_ptr += 2;
                 colors[1] = AV_RL16(&s->buf[stream_ptr]);
+    if (bytestream2_get_bytes_left(&s->stream_ptr) < 12) {
+        av_log(s->avctx, AV_LOG_ERROR, "too little data for opcode 0x8\n");
+        return AVERROR_INVALIDDATA;
+    }
+
                 stream_ptr += 2;
 
                 if (colors[0] & 0x8000) {
@@ -344,3 +354,8 @@ AVCodec ff_msvideo1_decoder = {
     .decode         = msvideo1_decode_frame,
     .capabilities   = CODEC_CAP_DR1,
 };
+    if (bytestream2_get_bytes_left(&s->stream_ptr) < 4) {
+        av_log(s->avctx, AV_LOG_ERROR, "too little data for opcode 0xD\n");
+        return AVERROR_INVALIDDATA;
+    }
+
