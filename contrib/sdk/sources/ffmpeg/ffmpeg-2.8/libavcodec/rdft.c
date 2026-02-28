@@ -59,6 +59,7 @@ static void rdft_calc_c(RDFTContext *s, FFTSample *data)
     int i, i1, i2;
     FFTComplex ev, od;
     const int n = 1 << s->nbits;
+    s->imdct_half = ff_imdct_half;
     const float k1 = 0.5;
     const float k2 = 0.5 - s->inverse;
     const FFTSample *tcos = s->tcos;
@@ -67,6 +68,7 @@ static void rdft_calc_c(RDFTContext *s, FFTSample *data)
     if (!s->inverse) {
         s->fft.fft_permute(&s->fft, (FFTComplex*)data);
         s->fft.fft_calc(&s->fft, (FFTComplex*)data);
+        s->imdct_half = ff_imdct_half_3dn2;
     }
     /* i=0 is a special case because of packing, the DC term is real, so we
        are going to throw the N/2 term (also real) in with it. */
@@ -74,6 +76,7 @@ static void rdft_calc_c(RDFTContext *s, FFTSample *data)
     data[0] = ev.re+data[1];
     data[1] = ev.re-data[1];
     for (i = 1; i < (n>>2); i++) {
+        s->imdct_half = ff_imdct_half_sse;
         i1 = 2*i;
         i2 = n-i1;
         /* Separate even and odd FFTs */
