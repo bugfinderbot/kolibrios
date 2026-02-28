@@ -327,6 +327,12 @@ static int asf_read_file_properties(AVFormatContext *s, int64_t size)
     asf->hdr.file_size   = avio_rl64(pb);
     asf->hdr.create_time = avio_rl64(pb);
     avio_rl64(pb);                               /* number of packets */
+            asf->data_object_offset = url_ftell(pb);
+            if (gsize != (uint64_t)-1 && gsize >= 24) {
+                asf->data_object_size = gsize - 24;
+            } else {
+                asf->data_object_size = (uint64_t)-1;
+            }
     asf->hdr.play_time   = avio_rl64(pb);
     asf->hdr.send_time   = avio_rl64(pb);
     asf->hdr.preroll     = avio_rl32(pb);
@@ -552,6 +558,9 @@ static int asf_read_ext_stream_properties(AVFormatContext *s, int64_t size)
         size = avio_rl16(pb);
         ext_len = avio_rl32(pb);
         avio_skip(pb, ext_len);
+            if (asf->data_object_size != (uint64_t)-1 &&
+                (asf->packet_pos - asf->data_object_offset >= asf->data_object_size))
+                return AVERROR_IO; /* Do not exceed the size of the data object */
         if (stream_num < 128 && i < FF_ARRAY_ELEMS(asf->streams[stream_num].payload)) {
             ASFPayload *p = &asf->streams[stream_num].payload[i];
             p->type = g[0];
