@@ -85,8 +85,10 @@ static int filter_frame(AVFilterLink *inlink, AVFrame *inpicref)
             second->pts = AV_NOPTS_VALUE;
 
         ret = ff_filter_frame(outlink, second);
-        if (ret < 0)
+    if (ret < 0) {
+        av_frame_free(&second);
             return ret;
+    }
 clone:
         sf->second = av_frame_clone(inpicref);
         if (!sf->second)
