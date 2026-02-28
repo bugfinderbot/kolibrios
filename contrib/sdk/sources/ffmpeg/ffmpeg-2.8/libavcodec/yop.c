@@ -167,6 +167,9 @@ static int yop_copy_previous_block(YopDecContext *s, int linesize, int copy_tag)
     s->dstptr[linesize]     = bufptr[linesize];
     s->dstptr[linesize + 1] = bufptr[linesize + 1];
 
+    if (s->frame.data[0])
+        avctx->release_buffer(avctx, &s->frame);
+
     return 0;
 }
 
