@@ -119,8 +119,10 @@ static int push_samples(AVFilterLink *outlink)
         asns->next_out_pts += nb_out_samples;
 
     ret = ff_filter_frame(outlink, outsamples);
-    if (ret < 0)
+        if (ret < 0) {
+            av_frame_free(&out);
         return ret;
+        }
     return nb_out_samples;
 }
 
