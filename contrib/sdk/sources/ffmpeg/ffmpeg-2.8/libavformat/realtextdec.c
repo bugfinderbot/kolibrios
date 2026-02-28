@@ -154,3 +154,5 @@ AVInputFormat ff_realtext_demuxer = {
     .read_close     = realtext_read_close,
     .extensions     = "rt",
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
