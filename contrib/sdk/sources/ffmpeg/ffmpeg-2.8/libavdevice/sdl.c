@@ -209,6 +209,16 @@ init_end:
         case SDL_VIDEORESIZE:
             sdl->window_width  = event.resize.w;
             sdl->window_height = event.resize.h;
+@subsection Interactive commands
+
+The window created by the device can be controlled through the
+following interactive commands.
+
+@table @key
+@item q, ESC
+Quit the device immediately.
+@end table
+
 
             SDL_LockMutex(sdl->mutex);
             sdl->surface = SDL_SetVideoMode(sdl->window_width, sdl->window_height, 24, SDL_BASE_FLAGS);
