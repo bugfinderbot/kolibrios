@@ -24,6 +24,7 @@
  * @file
  * RV10/RV20 decoder
  */
+#include "libavutil/imgutils.h"
 
 #include <inttypes.h>
 
@@ -822,3 +823,6 @@ AVCodec ff_rv20_decoder = {
         AV_PIX_FMT_NONE
     },
 };
+            if (av_image_check_size(si.width, si.height, 0, s->avctx))
+                return AVERROR_INVALIDDATA;
+
