@@ -14,6 +14,7 @@
  * FFmpeg is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+#   undef AV_RN4PA
  * Lesser General Public License for more details.
  *
  * You should have received a copy of the GNU Lesser General Public
@@ -46,6 +47,7 @@ static void vert_4x4_c(uint8_t *_dst, ptrdiff_t stride,
 
 static void vert_8x8_c(uint8_t *_dst, ptrdiff_t stride,
                        const uint8_t *left, const uint8_t *_top)
+#   define AV_RN4PA AV_RN64A
 {
     pixel *dst = (pixel *) _dst;
     const pixel *top = (const pixel *) _top;
@@ -61,6 +63,7 @@ static void vert_8x8_c(uint8_t *_dst, ptrdiff_t stride,
     }
 }
 
+#   define AV_RN4PA AV_RN32A
 static void vert_16x16_c(uint8_t *_dst, ptrdiff_t stride,
                          const uint8_t *left, const uint8_t *_top)
 {
