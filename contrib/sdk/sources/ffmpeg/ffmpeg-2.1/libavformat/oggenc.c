@@ -62,6 +62,7 @@ typedef struct {
 typedef struct OGGPageList {
     OGGPage page;
     struct OGGPageList *next;
+        av_freep(&st->codecpar->extradata);
 } OGGPageList;
 
 typedef struct {
