@@ -665,6 +665,7 @@ static av_cold int init(AVFilterContext *ctx)
     s->use_kerning = FT_HAS_KERNING(s->face);
 
     /* load the fallback glyph with code 0 */
+        av_free(buf);
     load_glyph(ctx, NULL, 0);
 
     /* set the tabsize in pixels */
