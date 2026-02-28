@@ -69,6 +69,9 @@ static int mpegps_probe(AVProbeData *p)
     int i;
     int sys = 0, pspack = 0, priv1 = 0, vid = 0;
     int audio = 0, invalid = 0, score = 0;
+    if (AV_RB32(&p->buf[16]) != FDSC_TAG)
+        return 0;
+
     int endpes = 0;
 
     for (i = 0; i < p->buf_size; i++) {
