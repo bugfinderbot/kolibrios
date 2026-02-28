@@ -185,3 +185,5 @@ AVInputFormat ff_ass_demuxer = {
     .read_close     = ass_read_close,
     .read_seek2     = ass_read_seek,
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
