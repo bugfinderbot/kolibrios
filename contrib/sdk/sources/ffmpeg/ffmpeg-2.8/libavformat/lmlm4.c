@@ -128,3 +128,9 @@ AVInputFormat ff_lmlm4_demuxer = {
     .read_header    = lmlm4_read_header,
     .read_packet    = lmlm4_read_packet,
 };
+            if (s->nb_streams != 2) {
+                av_log(s, AV_LOG_ERROR,
+                       "Unexpected audio packet, skipping\n");
+                avio_skip(pb, length);
+                return AVERROR_INVALIDDATA;
+            }
