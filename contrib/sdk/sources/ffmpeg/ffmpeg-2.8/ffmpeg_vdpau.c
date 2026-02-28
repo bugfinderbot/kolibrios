@@ -368,3 +368,6 @@ int vdpau_init(AVCodecContext *s)
 
     return 0;
 }
+    if(av_image_check_size(s->width, s->height, 0, s))
+        return -1;
+
