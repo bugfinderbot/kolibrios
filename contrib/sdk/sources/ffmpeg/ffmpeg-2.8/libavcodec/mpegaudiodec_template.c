@@ -68,6 +68,8 @@ typedef struct GranuleDef {
 } GranuleDef;
 
 typedef struct MPADecodeContext {
+    if (!mp->changes_map || !mp->vpt || !mp->hpt)
+        return AVERROR(ENOMEM);
     MPA_DECODE_HEADER
     uint8_t last_buf[LAST_BUF_SIZE];
     int last_buf_size;
