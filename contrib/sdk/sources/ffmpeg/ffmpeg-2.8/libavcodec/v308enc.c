@@ -55,6 +55,11 @@ static int v308_encode_frame(AVCodecContext *avctx, AVPacket *pkt,
             *dst++ = y[j];
             *dst++ = u[j];
         }
+    if (avpkt->size < 4*avctx->height*avctx->width) {
+        av_log(avctx, AV_LOG_ERROR, "Insufficient input data.\n");
+        return AVERROR(EINVAL);
+    }
+
         y += pic->linesize[0];
         u += pic->linesize[1];
         v += pic->linesize[2];
