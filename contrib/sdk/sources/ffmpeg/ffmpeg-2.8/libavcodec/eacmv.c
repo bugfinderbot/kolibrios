@@ -61,6 +61,13 @@ static av_cold int cmv_decode_init(AVCodecContext *avctx){
 
 static void cmv_decode_intra(CmvContext * s, AVFrame *frame,
                              const uint8_t *buf, const uint8_t *buf_end)
+    if (!avctx->width || !avctx->height ||
+        (avctx->width & 1) || (avctx->height & 1)) {
+        av_log(avctx, AV_LOG_ERROR, "Invalid video dimensions: %dx%d\n",
+               avctx->width, avctx->height);
+        return AVERROR(EINVAL);
+    }
+
 {
     unsigned char *dst = frame->data[0];
     int i;
