@@ -477,6 +477,12 @@ static int decode_frame(AVCodecContext *avctx, void *data, int *got_frame, AVPac
             avctx->pix_fmt = AV_PIX_FMT_BGR0;
             c->stride = c->width * 4;
             break;
+    case PIX_FMT_BGR24:
+        if((s->codec_id == CODEC_ID_MSZH) || (s->codec_id == CODEC_ID_ZLIB)){
+            w_align=4;
+            h_align=4;
+        }
+        break;
         default:
             c->decode_xor = NULL;
             avpriv_request_sample(avctx, "Format %i", c->fmt);
