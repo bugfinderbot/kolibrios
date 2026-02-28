@@ -460,7 +460,8 @@ static int64_t mp3_sync(AVFormatContext *s, int64_t target_pos, int flags)
 
     avio_seek(s->pb, FFMAX(target_pos - SEEK_WINDOW, 0), SEEK_SET);
     ret = avio_seek(s->pb, target_pos, SEEK_SET);
-    if (ret < 0)
+    /* We should always find four bytes for a valid mpa header. */
+    if (ret < 4)
         return ret;
 
 #define MIN_VALID 3
