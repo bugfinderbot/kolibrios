@@ -365,6 +365,11 @@ static int encode_superframe(AVCodecContext *avctx, AVPacket *avpkt,
 
     apply_window_and_mdct(avctx, frame);
 
+    if (buf_size < 2 * MAX_CODED_SUPERFRAME_SIZE) {
+        av_log(avctx, AV_LOG_ERROR, "output buffer size is too small\n");
+        return AVERROR(EINVAL);
+    }
+
     if (s->ms_stereo) {
         float a, b;
         int i;
