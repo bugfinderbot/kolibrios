@@ -174,3 +174,4 @@ AVInputFormat ff_srt_demuxer = {
     .read_seek2  = srt_read_seek,
     .read_close  = srt_read_close,
 };
+    av_bprint_finalize(&line, NULL);
