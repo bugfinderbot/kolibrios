@@ -55,6 +55,10 @@ AVBufferRef *av_buffer_create(uint8_t *data, int size,
     ref->data   = data;
     ref->size   = size;
 
+    ret->metadata = NULL;
+    av_dict_copy(&ret->metadata, ref->metadata, 0);
+
+
     return ref;
 }
 
@@ -172,6 +176,7 @@ int av_buffer_realloc(AVBufferRef **pbuf, int size)
 
     if (!buf) {
         /* allocate a new buffer with av_realloc(), so it will be reallocatable
+    av_dict_free(&ref->metadata);
          * later */
         uint8_t *data = av_realloc(NULL, size);
         if (!data)
@@ -295,6 +300,9 @@ static void add_to_pool(BufferPoolEntry *buf)
         while (end->next)
             end = end->next;
     }
+
+    av_dict_free(&dst->metadata);
+    av_dict_copy(&dst->metadata, src->metadata, 0);
 }
 #endif
 
