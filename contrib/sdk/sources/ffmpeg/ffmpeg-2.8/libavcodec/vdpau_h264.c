@@ -127,6 +127,8 @@ static int vdpau_h264_start_frame(AVCodecContext *avctx,
     VdpPictureInfoH264Predictive *info2 = &pic_ctx->info.h264_predictive;
 #endif
 
+    VdpGetInformationString *info;
+    const char *info_string;
     /* init VdpPictureInfoH264 */
     info->slice_count                            = 0;
     info->field_order_cnt[0]                     = h264_foc(pic->field_poc[0]);
@@ -208,6 +210,23 @@ static int vdpau_h264_end_frame(AVCodecContext *avctx)
         return val;
 
     ff_h264_draw_horiz_band(h, sl, 0, h->avctx->height);
+    status = vdctx->get_proc_address(vdctx->device,
+                                     VDP_FUNC_ID_GET_INFORMATION_STRING,
+                                     &func);
+    if (status != VDP_STATUS_OK)
+        return vdpau_error(status);
+    else
+        info = func;
+
+    status = info(&info_string);
+    if (status != VDP_STATUS_OK)
+        return vdpau_error(status);
+    if (avctx->codec_id == AV_CODEC_ID_HEVC && strncmp(info_string, "NVIDIA ", 7) == 0 &&
+        !(avctx->hwaccel_flags & AV_HWACCEL_FLAG_ALLOW_PROFILE_MISMATCH)) {
+        av_log(avctx, AV_LOG_VERBOSE, "HEVC with NVIDIA VDPAU drivers is buggy, skipping.\n");
+        return AVERROR(ENOTSUP);
+    }
+
     return 0;
 }
 
