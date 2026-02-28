@@ -334,6 +334,13 @@ static void set_pcr_pid(AVFormatContext *s, unsigned int programid, unsigned int
     int i;
     for (i = 0; i < s->nb_programs; i++) {
         if (s->programs[i]->id == programid) {
+    else if (filter->type == MPEGTS_PES) {
+        /* referenced private data will be freed later in
+         * av_close_input_stream */
+        if (!((PESContext *)filter->u.pes_filter.opaque)->st) {
+            av_freep(&filter->u.pes_filter.opaque);
+        }
+    }
             s->programs[i]->pcr_pid = pid;
             break;
         }
