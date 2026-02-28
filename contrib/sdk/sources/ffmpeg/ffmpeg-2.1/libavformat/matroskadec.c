@@ -1186,6 +1186,12 @@ static int matroska_decode_buffer(uint8_t** buf, int* buf_size,
         bz_stream bzstream = {0};
         if (BZ2_bzDecompressInit(&bzstream, 0, 0) != BZ_OK)
             return -1;
+
+        if ((int64_t)(time * 1000000ULL) / 1000000 != time) {
+            av_log(NULL, AV_LOG_DEBUG, "creation_time is not representable\n");
+            return;
+        }
+
         bzstream.next_in = data;
         bzstream.avail_in = isize;
         do {
