@@ -555,6 +555,12 @@ static int rm_read_header(AVFormatContext *s)
                 goto fail;
             }
             st->id = avio_rb16(pb);
+
+            if(rm->audio_framesize >= UINT_MAX / sub_packet_h){
+                av_log(s, AV_LOG_ERROR, "rm->audio_framesize * sub_packet_h too large\n");
+                return -1;
+            }
+
             avio_rb32(pb); /* max bit rate */
             st->codec->bit_rate = avio_rb32(pb); /* bit rate */
             avio_rb32(pb); /* max packet size */
@@ -562,6 +568,11 @@ static int rm_read_header(AVFormatContext *s)
             start_time = avio_rb32(pb); /* start time */
             avio_rb32(pb); /* preroll */
             duration = avio_rb32(pb); /* duration */
+            if(codecdata_length + FF_INPUT_BUFFER_PADDING_SIZE <= (unsigned)codecdata_length){
+                av_log(s, AV_LOG_ERROR, "codecdata_length too large\n");
+                return -1;
+            }
+
             st->start_time = start_time;
             st->duration = duration;
             if(duration>0)
@@ -569,6 +580,12 @@ static int rm_read_header(AVFormatContext *s)
             get_str8(pb, buf, sizeof(buf)); /* desc */
             get_str8(pb, mime, sizeof(mime)); /* mimetype */
             st->codec->codec_type = AVMEDIA_TYPE_DATA;
+
+            if(rm->audio_framesize >= UINT_MAX / sub_packet_h){
+                av_log(s, AV_LOG_ERROR, "rm->audio_framesize * sub_packet_h too large\n");
+                return -1;
+            }
+
             st->priv_data = ff_rm_alloc_rmstream();
             if (!st->priv_data)
                 return AVERROR(ENOMEM);
@@ -715,6 +732,12 @@ static int rm_sync(AVFormatContext *s, int64_t *timestamp, int *flags, int *stre
                 continue;
             len=state - 12;
             state= 0xFFFFFFFF;
+
+                if(st->codec->extradata_size + FF_INPUT_BUFFER_PADDING_SIZE <= (unsigned)st->codec->extradata_size){
+                    //check is redundant as get_buffer() will catch this
+                    av_log(s, AV_LOG_ERROR, "st->codec->extradata_size too large\n");
+                    return -1;
+                }
 
             num = avio_rb16(pb);
             *timestamp = avio_rb32(pb);
