@@ -246,3 +246,4 @@ AVCodec ff_libfaac_encoder = {
     .profiles       = NULL_IF_CONFIG_SMALL(profiles),
     .channel_layouts = faac_channel_layouts,
 };
+    if (s->planar_samples)
