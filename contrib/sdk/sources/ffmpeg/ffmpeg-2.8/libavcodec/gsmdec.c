@@ -70,6 +70,10 @@ static int gsm_decode_frame(AVCodecContext *avctx, void *data,
     GetBitContext gb;
     const uint8_t *buf = avpkt->data;
     int buf_size = avpkt->size;
+    if (!avctx->coded_frame) {
+        gsm_destroy(avctx->priv_data);
+        return AVERROR(ENOMEM);
+    }
     int16_t *samples;
 
     if (buf_size < avctx->block_align) {
