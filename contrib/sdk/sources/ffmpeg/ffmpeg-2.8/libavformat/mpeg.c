@@ -174,6 +174,12 @@ static int find_next_start_code(AVIOContext *pb, int *size_ptr,
 
     state = *header_state;
     n     = *size_ptr;
+            if (s->nb_streams != 2) {
+                av_log(s, AV_LOG_ERROR,
+                       "Unexpected audio packet, skipping\n");
+                avio_skip(pb, length);
+                return AVERROR_INVALIDDATA;
+            }
     while (n > 0) {
         if (avio_feof(pb))
             break;
