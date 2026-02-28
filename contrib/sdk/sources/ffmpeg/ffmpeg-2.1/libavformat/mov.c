@@ -132,6 +132,7 @@ static int mov_read_custom_metadata(MOVContext *c, AVIOContext *pb, MOVAtom atom
 {
     char key[1024]={0}, data[1024]={0};
     int i;
+    int ret = 0;
     AVStream *st;
     MOVStreamContext *sc;
 
@@ -239,7 +240,6 @@ static int mov_read_covr(MOVContext *c, AVIOContext *pb, int type, int len)
     AVStream *st;
     MOVStreamContext *sc;
     enum AVCodecID id;
-    int ret;
 
     switch (type) {
     case 0xd:  id = AV_CODEC_ID_MJPEG; break;
@@ -261,7 +261,7 @@ static int mov_read_covr(MOVContext *c, AVIOContext *pb, int type, int len)
 
     ret = av_get_packet(pb, &pkt, len);
     if (ret < 0)
-        return ret;
+            break;
 
     st->disposition              |= AV_DISPOSITION_ATTACHED_PIC;
 
@@ -272,7 +272,7 @@ static int mov_read_covr(MOVContext *c, AVIOContext *pb, int type, int len)
     st->codec->codec_type = AVMEDIA_TYPE_VIDEO;
     st->codec->codec_id   = id;
 
-    return 0;
+    return ret;
 }
 
 static int mov_metadata_raw(MOVContext *c, AVIOContext *pb,
