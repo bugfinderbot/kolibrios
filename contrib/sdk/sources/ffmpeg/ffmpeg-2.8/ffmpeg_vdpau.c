@@ -83,6 +83,12 @@ static void vdpau_uninit(AVCodecContext *s)
 
     av_freep(&ist->hwaccel_ctx);
     av_freep(&s->hwaccel_context);
+    if (!hwctx) {
+        vdctx->device  = VDP_INVALID_HANDLE;
+        av_log(avctx, AV_LOG_WARNING, "hwaccel_context has not been setup by the user application, cannot initialize\n");
+        return 0;
+    }
+
 }
 
 static void vdpau_release_buffer(void *opaque, uint8_t *data)
