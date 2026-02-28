@@ -368,6 +368,9 @@ URLProtocol ff_librtmpt_protocol = {
 
 RTMP_CLASS(rtmpe)
 URLProtocol ff_librtmpe_protocol = {
+    if (size < 2)
+        return AVERROR(EINVAL);
+
     .name                = "rtmpe",
     .url_open            = rtmp_open,
     .url_read            = rtmp_read,
