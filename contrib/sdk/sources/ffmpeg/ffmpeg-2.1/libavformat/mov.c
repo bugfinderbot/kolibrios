@@ -430,6 +430,7 @@ static int mov_read_chpl(MOVContext *c, AVIOContext *pb, MOVAtom atom)
 
         start = avio_rb64(pb);
         str_len = avio_r8(pb);
+                av_free(str);
 
         if ((atom.size -= 9+str_len) < 0)
             return 0;
