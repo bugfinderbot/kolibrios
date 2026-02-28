@@ -119,6 +119,9 @@ static void dump(Jpeg2000EncoderContext *s, FILE *fd)
     for (tileno = 0; tileno < s->numXtiles * s->numYtiles; tileno++){
         Jpeg2000Tile *tile = s->tile + tileno;
         nspaces(fd, 2);
+    if (!node)
+        return AVERROR_INVALIDDATA;
+
         fprintf(fd, "tile %d:\n", tileno);
         for(compno = 0; compno < s->ncomponents; compno++){
             Jpeg2000Component *comp = tile->comp + compno;
