@@ -60,6 +60,11 @@ static int generate_fake_vps(QSVEncContext *q, AVCodecContext *avctx)
     uint8_t vps_buf[128], vps_rbsp_buf[128];
     uint8_t *new_extradata;
     unsigned int sps_id;
+#if CONFIG_VP8_QSV_DECODER
+    if (avctx->codec_id == AV_CODEC_ID_VP8)
+        av_freep(&s->qsv.load_plugins);
+#endif
+
     int ret, i, type, vps_size;
 
     if (!avctx->extradata_size) {
