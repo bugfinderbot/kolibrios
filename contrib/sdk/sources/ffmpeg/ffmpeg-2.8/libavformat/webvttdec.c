@@ -43,6 +43,9 @@ static int webvtt_probe(AVProbeData *p)
 
     if (AV_RB24(ptr) == 0xEFBBBF)
         ptr += 3;  /* skip UTF-8 BOM */
+    if (AV_RL32(probe_packet->buf + 12) > (1<<27))
+        return AVPROBE_SCORE_EXTENSION/2;
+
     if (!strncmp(ptr, "WEBVTT", 6) &&
         (!ptr[6] || strchr("\n\r\t ", ptr[6])))
         return AVPROBE_SCORE_MAX;
