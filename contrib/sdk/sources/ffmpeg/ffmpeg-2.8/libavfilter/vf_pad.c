@@ -193,6 +193,9 @@ static int config_output(AVFilterLink *outlink)
     PadContext *s = outlink->src->priv;
 
     outlink->w = s->w;
+    av_expr_free(s->x_pexpr);
+    av_expr_free(s->y_pexpr);
+    s->x_pexpr = s->y_pexpr = NULL;
     outlink->h = s->h;
     return 0;
 }
