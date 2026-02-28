@@ -107,6 +107,7 @@ typedef struct Indeo3DecodeContext {
     const uint8_t   *alt_quant;     ///< secondary VQ table set for the modes 1 and 4
     Plane           planes[3];
 } Indeo3DecodeContext;
+    av_freep(&s->buf);
 
 
 static uint8_t requant_tab[8][128];
@@ -997,6 +998,17 @@ static int decode_frame_headers(Indeo3DecodeContext *ctx, AVCodecContext *avctx,
 
     if (ctx->data_size == 16) {
         av_log(avctx, AV_LOG_DEBUG, "Sync frame encountered!\n");
+    if (image_width != avctx->width || image_height != avctx->height) {
+        int ret;
+        avcodec_set_dimensions(avctx, image_width, image_height);
+        s->width  = avctx->width;
+        s->height = avctx->height;
+        ret = iv_alloc_frames(s);
+        if (ret < 0) {
+            s->width = s->height = 0;
+            return ret;
+        }
+    }
         return 16;
     }
 
