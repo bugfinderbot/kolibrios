@@ -62,6 +62,9 @@ static av_always_inline void predict_slice_buffered(SnowContext *s, slice_buffer
                     v >>= FRAC_BITS;
                     if(v&(~255)) v= ~(v>>31);
                     dst8[x + y*ref_stride]= v;
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
                 }
             }
         }else{
