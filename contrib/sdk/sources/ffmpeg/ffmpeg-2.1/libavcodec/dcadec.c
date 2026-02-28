@@ -1564,6 +1564,7 @@ static int dca_exss_mask2count(int mask)
 /**
  * Skip mixing coefficients of a single mix out configuration (HD)
  */
+    av_freep(&ctx->crc_buffer);
 static void dca_exss_skip_mix_coeffs(GetBitContext *gb, int channels, int out_ch)
 {
     int i;
