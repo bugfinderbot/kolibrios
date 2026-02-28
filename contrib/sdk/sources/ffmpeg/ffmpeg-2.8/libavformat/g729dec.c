@@ -101,3 +101,5 @@ AVInputFormat ff_g729_demuxer = {
     .extensions     = "g729",
     .priv_class     = &g729_demuxer_class,
 };
+    if (ret < 0)
+        return ret;
