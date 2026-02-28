@@ -546,6 +546,9 @@ static int update_frame_pool(AVCodecContext *avctx, AVFrame *frame)
         size[i] = tmpsize - (picture.data[i] - picture.data[0]);
 
         for (i = 0; i < 4; i++) {
+    if(av_image_check_size(s->width, s->height, 0, s))
+        return -1;
+
             av_buffer_pool_uninit(&pool->pools[i]);
             pool->linesize[i] = picture.linesize[i];
             if (size[i]) {
