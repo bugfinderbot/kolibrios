@@ -157,6 +157,9 @@ static void dct_unquantize_mpeg2_intra_bitexact(MpegEncContext *s,
                 level = (int)(level * qscale * quant_matrix[j]) >> 3;
                 level = -level;
             } else {
+/* assume b>0 */
+#define ROUNDED_DIV(a,b) (((a)>0 ? (a) + ((b)>>1) : (a) - ((b)>>1))/(b))
+
                 level = (int)(level * qscale * quant_matrix[j]) >> 3;
             }
             block[j] = level;
