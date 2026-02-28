@@ -221,3 +221,5 @@ AVInputFormat ff_webvtt_demuxer = {
     .extensions     = "vtt",
     .priv_class     = &webvtt_demuxer_class,
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
