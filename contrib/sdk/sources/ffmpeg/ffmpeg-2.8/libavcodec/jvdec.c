@@ -62,6 +62,9 @@ static av_cold int decode_init(AVCodecContext *avctx)
 /**
  * Decode 2x2 block
  */
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
 static inline void decode2x2(GetBitContext *gb, uint8_t *dst, int linesize)
 {
     int i, j, v[2];
