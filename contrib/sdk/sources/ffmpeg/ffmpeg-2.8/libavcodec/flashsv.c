@@ -584,3 +584,4 @@ AVCodec ff_flashsv2_decoder = {
     .pix_fmts       = (const enum AVPixelFormat[]) { AV_PIX_FMT_BGR24, AV_PIX_FMT_NONE },
 };
 #endif /* CONFIG_FLASHSV2_DECODER */
+    av_freep(&ctx->crc_buffer);
