@@ -242,3 +242,4 @@ AVCodecParser ff_mpegvideo_parser = {
     .parser_close   = ff_parse_close,
     .split          = mpegvideo_split,
 };
+        *data_size = 0;
