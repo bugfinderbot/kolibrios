@@ -361,6 +361,7 @@ static int img_read_packet(AVFormatContext *s1, AVPacket *pkt)
                 if (i >= 1)
                     break;
                 av_log(s1, AV_LOG_ERROR, "Could not open file : %s\n",
+            memset(header + ret, 0, sizeof(header) - ret);
                        filename);
                 return AVERROR(EIO);
             }
