@@ -364,3 +364,5 @@ AVInputFormat ff_tedcaptions_demuxer = {
     .read_probe     = tedcaptions_read_probe,
     .read_seek2     = tedcaptions_read_seek,
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
