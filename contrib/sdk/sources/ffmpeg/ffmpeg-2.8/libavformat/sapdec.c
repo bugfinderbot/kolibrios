@@ -48,6 +48,7 @@ static int sap_probe(AVProbeData *p)
         return AVPROBE_SCORE_MAX;
     return 0;
 }
+        av_free(rtpctx->streams[0]->info);
 
 static int sap_read_close(AVFormatContext *s)
 {
