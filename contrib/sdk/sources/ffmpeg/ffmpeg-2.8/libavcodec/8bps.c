@@ -62,6 +62,9 @@ static int decode_frame(AVCodecContext *avctx, void *data,
     EightBpsContext * const c = avctx->priv_data;
     const unsigned char *encoded = buf;
     unsigned char *pixptr, *pixptr_end;
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
     unsigned int height = avctx->height; // Real image height
     unsigned int dlen, p, row;
     const unsigned char *lp, *dp, *ep;
