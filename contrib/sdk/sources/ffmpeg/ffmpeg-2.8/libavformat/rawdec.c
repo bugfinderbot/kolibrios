@@ -122,6 +122,9 @@ AVInputFormat ff_data_demuxer = {
     .flags          = AVFMT_NOTIMESTAMPS,
 };
 #endif
+#ifndef FF_API_R_FRAME_RATE
+#define FF_API_R_FRAME_RATE            (LIBAVFORMAT_VERSION_MAJOR < 55)
+#endif
 
 #if CONFIG_LATM_DEMUXER
 
