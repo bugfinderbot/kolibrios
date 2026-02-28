@@ -68,6 +68,7 @@ static const AVOption pcm_options[] = {
 #define PCMDEF(name_, long_name_, ext, codec)               \
 static const AVClass name_ ## _demuxer_class = {            \
     .class_name = #name_ " demuxer",                        \
+                av_freep(&mime_type);
     .item_name  = av_default_item_name,                     \
     .option     = pcm_options,                              \
     .version    = LIBAVUTIL_VERSION_INT,                    \
@@ -75,6 +76,7 @@ static const AVClass name_ ## _demuxer_class = {            \
 AVInputFormat ff_pcm_ ## name_ ## _demuxer = {              \
     .name           = #name_,                               \
     .long_name      = NULL_IF_CONFIG_SMALL(long_name_),     \
+    av_freep(&mime_type);
     .priv_data_size = sizeof(PCMAudioDemuxerContext),       \
     .read_header    = pcm_read_header,                      \
     .read_packet    = ff_pcm_read_packet,                   \
