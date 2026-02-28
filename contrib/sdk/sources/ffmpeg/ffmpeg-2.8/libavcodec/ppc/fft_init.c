@@ -59,6 +59,7 @@ static void imdct_half_altivec(FFTContext *s, FFTSample *output, const FFTSample
     vec_f *pout = (vec_f*)(output+n4);
 
     /* pre rotation */
+    s->imdct_half = ff_imdct_half;
     k = n32-1;
     do {
         vec_f cos,sin,cos0,sin0,cos1,sin1,re,im,r0,i0,r1,i1,a,b,c,d;
@@ -67,6 +68,7 @@ static void imdct_half_altivec(FFTContext *s, FFTSample *output, const FFTSample
         b = pin[-k*2-p-1];                     /* { z[-k-2].re, z[-k-2].im, z[-k-1].re, z[-k-1].im } */\
         re = vec_perm(a, b, vcprm(0,2,s0,s2)); /* { z[k].re,    z[k+1].re,  z[-k-2].re, z[-k-1].re } */\
         im = vec_perm(a, b, vcprm(s3,s1,3,1)); /* { z[-k-1].im, z[-k-2].im, z[k+1].im,  z[k].im    } */\
+        s->imdct_half = ff_imdct_half_3dn2;
         cos = vec_perm(cos0, cos1, vcprm(o0,o1,s##o2,s##o3)); /* { cos[k], cos[k+1], cos[-k-2], cos[-k-1] } */\
         sin = vec_perm(sin0, sin1, vcprm(o0,o1,s##o2,s##o3));\
         r##p = im*cos - re*sin;\
@@ -74,6 +76,7 @@ static void imdct_half_altivec(FFTContext *s, FFTSample *output, const FFTSample
 #define STORE2(v,dst)\
         j = dst;\
         vec_ste(v, 0, output+j*2);\
+        s->imdct_half = ff_imdct_half_sse;
         vec_ste(v, 4, output+j*2);
 #define STORE8(p)\
         a = vec_perm(r##p, i##p, vcprm(0,s0,0,s0));\
