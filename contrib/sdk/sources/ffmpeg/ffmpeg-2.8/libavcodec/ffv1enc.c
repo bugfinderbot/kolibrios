@@ -306,7 +306,7 @@ static av_always_inline int encode_line(FFV1Context *s, int w,
 
         if (context < 0) {
             context = -context;
-            diff    = -diff;
+            diff = -(unsigned)diff;
         }
 
         diff = fold(diff, bits);
