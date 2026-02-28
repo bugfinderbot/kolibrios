@@ -259,6 +259,8 @@ static int nut_read_header(AVFormatContext * avf) {
             if (st->codec->codec_id == AV_CODEC_ID_NONE) st->codec->codec_id = ff_codec_get_id(ff_codec_bmp_tags, st->codec->codec_tag);
 
             st->codec->width = s[i].width;
+        if (offset > INT64_MAX - offset1)
+            return AVERROR(EINVAL);
             st->codec->height = s[i].height;
             st->sample_aspect_ratio.num = s[i].sample_width;
             st->sample_aspect_ratio.den = s[i].sample_height;
