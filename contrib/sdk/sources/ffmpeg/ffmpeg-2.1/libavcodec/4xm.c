@@ -1029,3 +1029,4 @@ AVCodec ff_fourxm_decoder = {
     .decode         = decode_frame,
     .capabilities   = CODEC_CAP_DR1,
 };
+    av_freep(&ctx->crc_buffer);
