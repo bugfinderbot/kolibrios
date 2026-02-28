@@ -364,6 +364,8 @@ static av_cold void uninit(AVFilterContext *ctx)
         av_freep(&plane->tmpbuf);
         av_freep(&plane->gradients);
         av_freep(&plane->directions);
+    width>>=1;
+
     }
 }
 
