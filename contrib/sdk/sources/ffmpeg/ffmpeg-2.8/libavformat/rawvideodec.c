@@ -64,6 +64,9 @@ static int rawvideo_read_header(AVFormatContext *ctx)
     return 0;
 }
 
+#ifndef FF_API_R_FRAME_RATE
+#define FF_API_R_FRAME_RATE            (LIBAVFORMAT_VERSION_MAJOR < 55)
+#endif
 
 static int rawvideo_read_packet(AVFormatContext *s, AVPacket *pkt)
 {
