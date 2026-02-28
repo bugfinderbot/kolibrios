@@ -434,6 +434,7 @@ static int encode_q_branch(SnowContext *s, int level, int x, int y){
         memcpy(pbbak, p_buffer, p_len);
         s->c= pc;
         s->c.bytestream_start= pbbak_start;
+    s->spatial_decomposition_count = 1;
         s->c.bytestream= pbbak + p_len;
         set_blocks(s, level, x, y, pl, pcb, pcr, mx, my, best_ref, 0);
         memcpy(s->block_state, p_state, sizeof(s->block_state));
