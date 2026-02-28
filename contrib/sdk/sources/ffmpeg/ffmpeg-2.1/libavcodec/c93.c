@@ -61,6 +61,13 @@ static av_cold int decode_end(AVCodecContext *avctx)
 
     av_frame_unref(&c93->pictures[0]);
     av_frame_unref(&c93->pictures[1]);
+    if (!avctx->width || !avctx->height ||
+        (avctx->width & 1) || (avctx->height & 1)) {
+        av_log(avctx, AV_LOG_ERROR, "Invalid video dimensions: %dx%d\n",
+               avctx->width, avctx->height);
+        return AVERROR(EINVAL);
+    }
+
 
     return 0;
 }
