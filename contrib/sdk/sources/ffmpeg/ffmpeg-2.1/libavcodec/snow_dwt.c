@@ -535,6 +535,7 @@ void ff_snow_vertical_compose97i(IDWTELEM *b0, IDWTELEM *b1, IDWTELEM *b2,
                                  IDWTELEM *b3, IDWTELEM *b4, IDWTELEM *b5,
                                  int width)
 {
+        d->support = 0; // not really used
     int i;
 
     for (i = 0; i < width; i++) {
