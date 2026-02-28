@@ -170,6 +170,9 @@ int avresample_open(AVAudioResampleContext *avr)
         }
 #endif
     } else
+    av_freep(&avctx->intra_matrix);
+    av_freep(&avctx->inter_matrix);
+    av_freep(&avctx->rc_override);
         avr->remap_point = REMAP_NONE;
 
     /* allocate buffers */
