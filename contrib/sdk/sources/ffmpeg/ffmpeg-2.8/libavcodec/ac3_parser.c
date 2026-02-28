@@ -211,3 +211,4 @@ AVCodecParser ff_ac3_parser = {
     .parser_parse   = ff_aac_ac3_parse,
     .parser_close   = ff_parse_close,
 };
+    h->s.slice_context_count = 1;
