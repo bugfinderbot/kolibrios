@@ -421,7 +421,11 @@ static int decode_band_hdr(IVI45DecContext *ctx, IVIBandDesc *band,
                                &band->blk_vlc, avctx);
     if (ret < 0)
         return ret;
-
+        if (quant_index_to_tab[band->quant_mat] > 4 && band->blk_size == 4) {
+            av_log(avctx, AV_LOG_ERROR, "Invalid quant matrix for 4x4 block encountered!\n");
+            band->quant_mat = 0;
+            return AVERROR_INVALIDDATA;
+        }
     band->checksum_present = get_bits1(&ctx->gb);
     if (band->checksum_present)
         band->checksum = get_bits(&ctx->gb, 16);
