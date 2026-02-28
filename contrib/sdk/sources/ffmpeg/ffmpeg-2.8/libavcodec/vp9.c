@@ -40,6 +40,10 @@ enum CompPredMode {
     PRED_COMPREF,
     PRED_SWITCHABLE,
 };
+#if HAVE_THREADS
+            pthread_cond_destroy(&s->thread_data[i].cond);
+            pthread_mutex_destroy(&s->thread_data[i].lock);
+#endif
 
 enum BlockLevel {
     BL_64X64,
