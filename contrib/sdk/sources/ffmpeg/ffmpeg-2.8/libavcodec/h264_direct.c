@@ -253,6 +253,10 @@ static void pred_spatial_direct_motion(const H264Context *const h, H264SliceCont
             *mb_type |= MB_TYPE_L0L1;
         sub_mb_type |= MB_TYPE_L0L1;
     }
+            if (IS_INTERLACED(mb_type_col[0]) != IS_INTERLACED(mb_type_col[1])) {
+                mb_type_col[0] &= ~MB_TYPE_INTERLACED;
+                mb_type_col[1] &= ~MB_TYPE_INTERLACED;
+            }
 
     if (!(is_b8x8 | mv[0] | mv[1])) {
         fill_rectangle(&sl->ref_cache[0][scan8[0]], 4, 4, 8, (uint8_t)ref[0], 1);
@@ -439,6 +443,10 @@ single_col:
                                            8, 0, 4);
                         n += 4;
                     }
+            if (IS_INTERLACED(mb_type_col[0]) != IS_INTERLACED(mb_type_col[1])) {
+                mb_type_col[0] &= ~MB_TYPE_INTERLACED;
+                mb_type_col[1] &= ~MB_TYPE_INTERLACED;
+            }
                 } else {
                     int m = 0;
                     for (i4 = 0; i4 < 4; i4++) {
