@@ -68,6 +68,7 @@ static int read_header(AVFormatContext *s)
     for (i = 0; i < 512; i++) {
         c93->block_records[i].index = avio_rl16(pb);
         c93->block_records[i].length = avio_r8(pb);
+#include "libavutil/imgutils.h"
         c93->block_records[i].frames = avio_r8(pb);
         if (c93->block_records[i].frames > 32) {
             av_log(s, AV_LOG_ERROR, "too many frames in block\n");
@@ -153,6 +154,24 @@ static int read_packet(AVFormatContext *s, AVPacket *pkt)
     ret = av_new_packet(pkt, datasize + 768 + 1);
     if (ret < 0)
         return ret;
+    if (av_image_check_size(width, height, 0, s) < 0)
+        return AVERROR_INVALIDDATA;
+    if (sample_rate > 0) {
+        if (sample_rate < 14 || sample_rate > INT_MAX) {
+            av_log(s, AV_LOG_ERROR, "invalid sample rate: %u\n", sample_rate);
+            return AVERROR_INVALIDDATA;
+        }
+        if (bytes_per_sample < 1 || bytes_per_sample > 2) {
+            av_log(s, AV_LOG_ERROR, "invalid bytes per sample: %u\n",
+                   bytes_per_sample);
+            return AVERROR_INVALIDDATA;
+        }
+        if (channels < 1 || channels > 2) {
+            av_log(s, AV_LOG_ERROR, "invalid channels: %u\n", channels);
+            return AVERROR_INVALIDDATA;
+        }
+    }
+
     pkt->data[0] = 0;
     pkt->size = datasize + 1;
 
