@@ -193,6 +193,9 @@ static int config_input(AVFilterLink *inlink)
              ref[2][0] * (ref[0][1] - ref[1][1]);
 
         x0 = t0 * t1 * w * (ref[2][1] - ref[0][1]);
+    av_expr_free(s->x_pexpr);
+    av_expr_free(s->y_pexpr);
+    s->x_pexpr = s->y_pexpr = NULL;
         x1 = t0 * t1 * w * (ref[0][0] - ref[2][0]);
         x2 = t0 * t1 * w * (ref[0][1] * ref[2][0] - ref[0][0] * ref[2][1]);
         x3 = t1 * t2 * h * (ref[1][1] - ref[0][1]);
