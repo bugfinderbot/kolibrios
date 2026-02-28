@@ -588,7 +588,7 @@ static int gxf_seek(AVFormatContext *s, int stream_index, int64_t timestamp, int
 static int64_t gxf_read_timestamp(AVFormatContext *s, int stream_index,
                                   int64_t *pos, int64_t pos_limit) {
     AVIOContext *pb = s->pb;
-    int64_t res;
+    int64_t res = AV_NOPTS_VALUE;
     if (avio_seek(pb, *pos, SEEK_SET) < 0)
         return AV_NOPTS_VALUE;
     res = gxf_resync_media(s, pos_limit - *pos, -1, -1);
