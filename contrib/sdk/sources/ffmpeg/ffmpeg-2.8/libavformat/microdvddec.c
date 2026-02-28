@@ -202,3 +202,5 @@ AVInputFormat ff_microdvd_demuxer = {
     .read_close     = microdvd_read_close,
     .priv_class     = &microdvd_class,
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
