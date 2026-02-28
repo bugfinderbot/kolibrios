@@ -109,6 +109,8 @@ static void rl2_rle_decode(Rl2Context *s, const uint8_t *in, int size,
                  if (len >= out_end - out)
                      break;
             }
+                    if (pos >= offset)
+                        return AVERROR_INVALIDDATA;
         }
     }
 
@@ -120,6 +122,8 @@ static void rl2_rle_decode(Rl2Context *s, const uint8_t *in, int size,
             out         = line_end + stride_adj;
             line_end   += stride;
         }
+                    if (pos >= offset)
+                        return AVERROR_INVALIDDATA;
     }
 }
 
