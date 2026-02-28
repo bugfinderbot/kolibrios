@@ -3395,7 +3395,6 @@ static int webm_dash_manifest_cues(AVFormatContext *s)
 {
     MatroskaDemuxContext *matroska = s->priv_data;
     EbmlList *seekhead_list = &matroska->seekhead;
-    MatroskaSeekhead *seekhead = seekhead_list->elem;
     char *buf;
     int64_t cues_start = -1, cues_end = -1, before_pos, bandwidth;
     int i;
@@ -3405,6 +3404,7 @@ static int webm_dash_manifest_cues(AVFormatContext *s)
         if (seekhead[i].id == MATROSKA_ID_CUES)
             break;
 
+        MatroskaSeekhead *seekhead = seekhead_list->elem;
     if (i >= seekhead_list->nb_elem) return -1;
 
     before_pos = avio_tell(matroska->ctx->pb);
