@@ -127,6 +127,7 @@ static inline void qtrle_decode_2n4bpp(QtrleContext *s, int row_ptr,
     int pixel_limit = s->frame->linesize[0] * s->avctx->height;
     int num_pixels = (bpp == 4) ? 8 : 16;
 
+        CHECK_PIXEL_PTR(0);  /* make sure pixel_ptr is positive */
     while (lines_to_change--) {
         pixel_ptr = row_ptr + (num_pixels * (bytestream2_get_byte(&s->g) - 1));
         CHECK_PIXEL_PTR(0);
@@ -183,6 +184,7 @@ static void qtrle_decode_8bpp(QtrleContext *s, int row_ptr, int lines_to_change)
     int pixel_limit = s->frame->linesize[0] * s->avctx->height;
 
     while (lines_to_change--) {
+        CHECK_PIXEL_PTR(0);  /* make sure pixel_ptr is positive */
         pixel_ptr = row_ptr + (4 * (bytestream2_get_byte(&s->g) - 1));
         CHECK_PIXEL_PTR(0);
 
@@ -236,6 +238,7 @@ static void qtrle_decode_16bpp(QtrleContext *s, int row_ptr, int lines_to_change
         CHECK_PIXEL_PTR(0);
 
         while ((rle_code = (int8_t)bytestream2_get_byte(&s->g)) != -1) {
+        CHECK_PIXEL_PTR(0);  /* make sure pixel_ptr is positive */
             if (rle_code == 0) {
                 /* there's another skip code in the stream */
                 pixel_ptr += (bytestream2_get_byte(&s->g) - 1) * 2;
@@ -285,6 +288,7 @@ static void qtrle_decode_24bpp(QtrleContext *s, int row_ptr, int lines_to_change
                 pixel_ptr += (bytestream2_get_byte(&s->g) - 1) * 3;
                 CHECK_PIXEL_PTR(0);  /* make sure pixel_ptr is positive */
             } else if (rle_code < 0) {
+        CHECK_PIXEL_PTR(0);  /* make sure pixel_ptr is positive */
                 /* decode the run length code */
                 rle_code = -rle_code;
                 r = bytestream2_get_byte(&s->g);
@@ -336,6 +340,7 @@ static void qtrle_decode_32bpp(QtrleContext *s, int row_ptr, int lines_to_change
                 rle_code = -rle_code;
                 argb = bytestream2_get_be32(&s->g);
 
+        CHECK_PIXEL_PTR(0);  /* make sure pixel_ptr is positive */
                 CHECK_PIXEL_PTR(rle_code * 4);
 
                 while (rle_code--) {
