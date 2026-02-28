@@ -2094,6 +2094,7 @@ static int matroska_parse_tracks(AVFormatContext *s)
             st->codec->codec_type = AVMEDIA_TYPE_SUBTITLE;
             if (st->codec->codec_id == AV_CODEC_ID_ASS)
                 matroska->contains_ssa = 1;
+            matroska->prev_pkt = NULL;
         }
     }
 
