@@ -258,6 +258,7 @@ static int request_frame(AVFilterLink *outlink)
             push_single_pic(outlink);
         else
             push_frame(outlink);
+        outpicref = showwaves->outpicref;
     }
 
     return ret;
