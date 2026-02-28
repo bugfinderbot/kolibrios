@@ -685,6 +685,7 @@ static int unpack_modes(Vp3DecodeContext *s, GetBitContext *gb)
                             frag = s->all_fragments +
                                    BLOCK_Y * s->fragment_width[1] + BLOCK_X;
                             SET_CHROMA_MODES
+    h->avctx               = avctx;
                         }
                     }
                 }
