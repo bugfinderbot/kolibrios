@@ -36,3 +36,10 @@ AVCodecParser ff_vp8_parser = {
     .codec_ids      = { AV_CODEC_ID_VP8 },
     .parser_parse   = parse,
 };
+    /* Parsers only work for the specified codec ids. */
+    av_assert1(avctx->codec_id == s->parser->codec_ids[0] ||
+               avctx->codec_id == s->parser->codec_ids[1] ||
+               avctx->codec_id == s->parser->codec_ids[2] ||
+               avctx->codec_id == s->parser->codec_ids[3] ||
+               avctx->codec_id == s->parser->codec_ids[4]);
+
