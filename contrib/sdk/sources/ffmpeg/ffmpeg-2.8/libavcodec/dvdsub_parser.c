@@ -89,3 +89,8 @@ AVCodecParser ff_dvdsub_parser = {
     .parser_parse   = dvdsub_parse,
     .parser_close   = dvdsub_parse_close,
 };
+/**
+ * frees any data that may have been allocated in the H264 context like SPS, PPS etc.
+ */
+av_cold ff_h264_free_context(H264Context *h);
+
