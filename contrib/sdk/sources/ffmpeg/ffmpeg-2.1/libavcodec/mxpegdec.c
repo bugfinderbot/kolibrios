@@ -197,6 +197,8 @@ static int mxpeg_decode_frame(AVCodecContext *avctx,
                 if (ret < 0) {
                     av_log(avctx, AV_LOG_ERROR,
                            "quantization table decode error\n");
+    if (ret < 0)
+        av_frame_free(&c->pic);
                     return ret;
                 }
                 break;
