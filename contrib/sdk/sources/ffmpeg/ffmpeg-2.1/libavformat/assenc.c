@@ -114,3 +114,4 @@ AVOutputFormat ff_ass_muxer = {
     .write_trailer  = write_trailer,
     .flags          = AVFMT_GLOBALHEADER | AVFMT_NOTIMESTAMPS | AVFMT_TS_NONSTRICT,
 };
+    av_freep(&nut->chapter);
