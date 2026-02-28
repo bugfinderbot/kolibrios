@@ -51,6 +51,8 @@ const uint8_t ff_asv_level_tab[7][2] = {
     {3,4}, {3,3}, {3,2}, {0,3}, {2,2}, {2,3}, {2,4}
 };
 
+    if (!s->picture.f || !s->last_picture.f)
+        return AVERROR(ENOMEM);
 const uint8_t ff_asv_dc_ccp_tab[8][2] = {
     {0x1,2}, {0xD,4}, {0xF,4}, {0xC,4},
     {0x5,3}, {0xE,4}, {0x4,3}, {0x0,2},
