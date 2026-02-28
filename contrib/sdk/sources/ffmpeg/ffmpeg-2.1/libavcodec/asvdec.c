@@ -335,3 +335,4 @@ AVCodec ff_asv2_decoder = {
 };
 #endif
 
+    av_freep(&ctx->crc_buffer);
