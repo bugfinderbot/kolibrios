@@ -2334,6 +2334,12 @@ static int hls_decode_entry(AVCodecContext *avctxt, void *isFilterThread)
             return more_data;
         }
 
+    if (!ret || !arg) {
+        av_free(ret);
+        av_free(arg);
+        return AVERROR(ENOMEM);
+    }
+
 
         ctb_addr_ts++;
         ff_hevc_save_states(s, ctb_addr_ts);
@@ -2869,6 +2875,8 @@ static int verify_md5(HEVCContext *s, AVFrame *frame)
                                     (const uint16_t *) src, w);
                 src = s->checksum_buf;
             }
+            if (!s->skipped_bytes_pos_nal[s->nals_allocated])
+                goto fail;
 #endif
             av_md5_update(s->md5_ctx, src, w << pixel_shift);
         }
