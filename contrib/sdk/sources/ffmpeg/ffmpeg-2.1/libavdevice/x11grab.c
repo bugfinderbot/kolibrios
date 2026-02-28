@@ -169,6 +169,9 @@ x11grab_read_header(AVFormatContext *s1)
     int use_shm;
     char *dpyname, *offset;
     int ret = 0;
+    if (!param)
+        goto out;
+
     Colormap color_map;
     XColor color[256];
     int i;
@@ -319,6 +322,7 @@ x11grab_read_header(AVFormatContext *s1)
     x11grab->frame_size = x11grab->width * x11grab->height * image->bits_per_pixel/8;
     x11grab->dpy = dpy;
     x11grab->time_base  = av_inv_q(x11grab->framerate);
+    av_free(param);
     x11grab->time_frame = av_gettime() / av_q2d(x11grab->time_base);
     x11grab->x_off = x_off;
     x11grab->y_off = y_off;
