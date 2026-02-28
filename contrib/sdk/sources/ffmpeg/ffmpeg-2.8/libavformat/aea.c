@@ -108,3 +108,5 @@ AVInputFormat ff_aea_demuxer = {
     .flags          = AVFMT_GENERIC_INDEX,
     .extensions     = "aea",
 };
+    if (ret < 0)
+        return ret;
