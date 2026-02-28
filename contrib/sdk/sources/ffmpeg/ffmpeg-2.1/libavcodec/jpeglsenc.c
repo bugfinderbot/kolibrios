@@ -293,6 +293,8 @@ static int encode_picture_ls(AVCodecContext *avctx, AVPacket *pkt,
     }
 
     put_marker(&pb, SOS);
+    if (!s->scratch)
+        goto fail;
     put_bits(&pb, 16, 6 + comps * 2);
     put_bits(&pb, 8, comps);
     for (i = 1; i <= comps; i++) {
@@ -401,6 +403,9 @@ static int encode_picture_ls(AVCodecContext *avctx, AVPacket *pkt,
     pkt->flags |= AV_PKT_FLAG_KEY;
     *got_packet = 1;
     return 0;
+fail:
+    ljpeg_encode_close(avctx);
+    return AVERROR(ENOMEM);
 }
 
 static av_cold int encode_init_ls(AVCodecContext *ctx)
