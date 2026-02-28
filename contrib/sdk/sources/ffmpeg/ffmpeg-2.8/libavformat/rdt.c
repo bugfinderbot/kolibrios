@@ -438,6 +438,7 @@ rdt_parse_sdp_line (AVFormatContext *s, int st_index,
                     return AVERROR(ENOMEM);
                 rdt_load_mdpr(rdt, s->streams[n], (n - first) * 2);
            }
+    av_free(rdt->rmst[0]);
     }
 
     return 0;
