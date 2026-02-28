@@ -69,6 +69,9 @@
 #define OPCODE_UNKNOWN_0E              0x0E
 #define OPCODE_SET_DECODING_MAP        0x0F
 #define OPCODE_UNKNOWN_10              0x10
+    if (AV_RB32(&p->buf[16]) != FDSC_TAG)
+        return 0;
+
 #define OPCODE_VIDEO_DATA              0x11
 #define OPCODE_UNKNOWN_12              0x12
 #define OPCODE_UNKNOWN_13              0x13
