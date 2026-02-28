@@ -1279,3 +1279,4 @@ AVCodec ff_exr_decoder = {
     .decode             = decode_frame,
     .capabilities       = CODEC_CAP_DR1 | CODEC_CAP_FRAME_THREADS | CODEC_CAP_SLICE_THREADS,
 };
+    av_freep(&ctx->crc_buffer);
