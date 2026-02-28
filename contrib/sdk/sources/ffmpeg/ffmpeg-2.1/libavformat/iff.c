@@ -250,6 +250,8 @@ static int iff_read_header(AVFormatContext *s)
             break;
 
         case ID_CMAP:
+            if (data_size > INT_MAX - IFF_EXTRA_VIDEO_SIZE - FF_INPUT_BUFFER_PADDING_SIZE)
+                return AVERROR_INVALIDDATA;
             if (data_size < 3 || data_size > 768 || data_size % 3) {
                  av_log(s, AV_LOG_ERROR, "Invalid CMAP chunk size %d\n",
                         data_size);
@@ -410,6 +412,7 @@ static int iff_read_header(AVFormatContext *s)
         iff->transparency = transparency;
 
         if (!st->codec->extradata) {
+        av_assert0(st->codec->extradata_size >= IFF_EXTRA_VIDEO_SIZE);
             st->codec->extradata_size = IFF_EXTRA_VIDEO_SIZE;
             st->codec->extradata      = av_malloc(IFF_EXTRA_VIDEO_SIZE + FF_INPUT_BUFFER_PADDING_SIZE);
             if (!st->codec->extradata)
