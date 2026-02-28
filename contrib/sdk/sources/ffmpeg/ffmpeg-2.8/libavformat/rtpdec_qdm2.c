@@ -276,6 +276,8 @@ static int qdm2_parse_packet(AVFormatContext *s, PayloadContext *qdm,
                 return res;
             p += res;
         }
+        if (st->codec->codec_id == CODEC_ID_NONE)
+            return AVERROR(EAGAIN);
 
         qdm->timestamp = *timestamp;
         if (++qdm->n_pkts < qdm->subpkts_per_block)
