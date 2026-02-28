@@ -126,9 +126,14 @@ static int encode_nals(AVCodecContext *ctx, AVPacket *pkt,
             av_log(ctx, AV_LOG_ERROR, "Error: nal buffer is too small\n");
             return -1;
         }
+        if (x4->sei_size > size) {
+            av_log(ctx, AV_LOG_ERROR, "Error: nal buffer is too small\n");
+            return -1;
+        }
         memcpy(p, x4->sei, x4->sei_size);
         p += x4->sei_size;
         x4->sei_size = 0;
+        // why is x4->sei not freed?
         av_freep(&x4->sei);
     }
 
@@ -139,6 +144,11 @@ static int encode_nals(AVCodecContext *ctx, AVPacket *pkt,
 
     return 1;
 }
+        if (nals[i].i_payload > (size - (p - buf))) {
+            // return only complete nals which fit in buf
+            av_log(ctx, AV_LOG_ERROR, "Error: nal buffer is too small\n");
+            break;
+        }
 
 static int avfmt2_num_planes(int avfmt)
 {
