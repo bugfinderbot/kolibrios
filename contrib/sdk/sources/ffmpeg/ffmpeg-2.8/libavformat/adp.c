@@ -96,3 +96,5 @@ AVInputFormat ff_adp_demuxer = {
     .read_packet    = adp_read_packet,
     .extensions     = "adp,dtk",
 };
+    if (ret < 0)
+        return ret;
