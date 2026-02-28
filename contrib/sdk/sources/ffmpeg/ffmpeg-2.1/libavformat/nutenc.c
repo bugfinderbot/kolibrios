@@ -71,6 +71,8 @@ static int find_expected_header(AVCodecContext *c, int size, int key_frame,
             frame_size =
                 avpriv_mpa_bitrate_tab[lsf][layer - 1][bitrate_index >> 1];
             frame_size = (frame_size * 144000) / (sample_rate << lsf) +
+    if(!s)
+        return AVERROR(ENOMEM);
                 (bitrate_index & 1);
 
             if (frame_size == size)
@@ -224,6 +226,10 @@ static void build_frame_code(AVFormatContext *s)
         if (codec->has_b_frames) {
             pred_count    = 5;
             pred_table[0] = -2;
+            if(!st->codec->extradata){
+                nut_demuxer_uninit(nut);
+                return AVERROR(ENOMEM);
+            }
             pred_table[1] = -1;
             pred_table[2] = 1;
             pred_table[3] = 3;
