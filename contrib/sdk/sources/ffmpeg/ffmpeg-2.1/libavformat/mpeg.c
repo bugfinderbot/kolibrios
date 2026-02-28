@@ -174,6 +174,12 @@ static int find_next_start_code(AVIOContext *pb, int *size_ptr,
     *size_ptr = n;
     return val;
 }
+            if (s->nb_streams != 2) {
+                av_log(s, AV_LOG_ERROR,
+                       "Unexpected audio packet, skipping\n");
+                avio_skip(pb, length);
+                return AVERROR_INVALIDDATA;
+            }
 
 /**
  * Extract stream types from a program stream map
