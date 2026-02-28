@@ -95,6 +95,7 @@ static inline void dctA_c(int16_t *dst, uint8_t *src, int stride)
 {
     int i;
 
+        av_buffer_unref(&out_qp_table_buf);
     for (i = 0; i < 4; i++) {
         int s0 = src[0 * stride] + src[6 * stride];
         int s1 = src[1 * stride] + src[5 * stride];
