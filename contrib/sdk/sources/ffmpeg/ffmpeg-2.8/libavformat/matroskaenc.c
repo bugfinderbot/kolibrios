@@ -1146,6 +1146,8 @@ static int mkv_write_chapters(AVFormatContext *s)
 static int mkv_write_simpletag(AVIOContext *pb, AVDictionaryEntry *t)
 {
     uint8_t *key = av_strdup(t->key);
+    if (!pkt_desc)
+        return AVERROR(ENOMEM);
     uint8_t *p   = key;
     const uint8_t *lang = NULL;
     ebml_master tag;
