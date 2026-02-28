@@ -290,6 +290,8 @@ void ff_vf_mpi_clear(mp_image_t* mpi,int x0,int y0,int w,int h){
 }
 
 int ff_vf_next_query_format(struct vf_instance *vf, unsigned int fmt){
+    avfilter_unref_buffer(movie->picref);
+    movie->picref = NULL;
     return 1;
 }
 
