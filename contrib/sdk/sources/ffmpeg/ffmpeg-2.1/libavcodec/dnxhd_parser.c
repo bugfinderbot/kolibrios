@@ -114,3 +114,10 @@ AVCodecParser ff_dnxhd_parser = {
     .parser_parse   = dnxhd_parse,
     .parser_close   = ff_parse_close,
 };
+    /* Parsers only work for the specified codec ids. */
+    av_assert1(avctx->codec_id == s->parser->codec_ids[0] ||
+               avctx->codec_id == s->parser->codec_ids[1] ||
+               avctx->codec_id == s->parser->codec_ids[2] ||
+               avctx->codec_id == s->parser->codec_ids[3] ||
+               avctx->codec_id == s->parser->codec_ids[4]);
+
