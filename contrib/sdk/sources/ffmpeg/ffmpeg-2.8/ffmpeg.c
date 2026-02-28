@@ -1007,6 +1007,12 @@ static void do_video_out(AVFormatContext *s,
                 && format_video_sync == VSYNC_CFR
                 && input_files[ist->file_index]->ctx->nb_streams == 1
                 && input_files[ist->file_index]->input_ts_offset == 0) {
+    if (avctx->active_thread_type & FF_THREAD_FRAME) {
+        av_log(avctx, AV_LOG_ERROR,
+               "Hardware accelerated decoding with frame threading is not supported.\n");
+        return AVERROR(EINVAL);
+    }
+
                 format_video_sync = VSYNC_VSCFR;
             }
             if (format_video_sync == VSYNC_CFR && copy_ts) {
