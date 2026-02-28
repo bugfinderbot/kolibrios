@@ -63,6 +63,9 @@ static int decode_frame(AVCodecContext *avctx, void *data, int *got_frame,
     if ((res = av_image_check_size(w, h, 0, avctx)) < 0)
         return res;
 
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
     if (w != avctx->width || h != avctx->height) {
         av_frame_unref(c->prev);
         avcodec_set_dimensions(avctx, w, h);
