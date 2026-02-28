@@ -1244,6 +1244,10 @@ int ff_dca_xbr_parse_frame(DCAContext *s)
         k = get_bits(&s->gb, 2) + 5;
         for(j = 0; j < n_xbr_ch[i]; j++) {
             active_bands[i][j] = get_bits(&s->gb, k) + 1;
+        if (s->prim_channels > 0 &&
+            s->channel_order_tab[s->prim_channels - 1] < 0)
+            return -1;
+
             if (active_bands[i][j] > DCA_SUBBANDS) {
                 av_log(s->avctx, AV_LOG_ERROR, "too many active subbands (%d)\n", active_bands[i][j]);
                 return AVERROR_INVALIDDATA;
