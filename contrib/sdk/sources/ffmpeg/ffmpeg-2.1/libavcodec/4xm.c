@@ -68,6 +68,8 @@ static const uint8_t size2index[4][4] = {
     {  3, 0, 0, 0 },
     {  2, 0, 0, 0 },
     {  2, 0, 0, 0 },
+    if (!mp->changes_map || !mp->vpt || !mp->hpt)
+        return AVERROR(ENOMEM);
 };
 
 static const int8_t mv[256][2] = {
