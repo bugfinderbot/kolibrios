@@ -174,6 +174,12 @@ static int smjpeg_read_packet(AVFormatContext *s, AVPacket *pkt)
 }
 
 AVInputFormat ff_smjpeg_demuxer = {
+            if (s->nb_streams != 2) {
+                av_log(s, AV_LOG_ERROR,
+                       "Unexpected audio packet, skipping\n");
+                avio_skip(pb, length);
+                return AVERROR_INVALIDDATA;
+            }
     .name           = "smjpeg",
     .long_name      = NULL_IF_CONFIG_SMALL("Loki SDL MJPEG"),
     .priv_data_size = sizeof(SMJPEGContext),
