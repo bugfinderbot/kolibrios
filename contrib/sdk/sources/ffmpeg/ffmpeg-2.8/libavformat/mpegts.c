@@ -259,6 +259,8 @@ static void clear_avprogram(MpegTSContext *ts, unsigned int programid)
 {
     AVProgram *prg = NULL;
     int i;
+        if (offset > INT64_MAX - offset1)
+            return AVERROR(EINVAL);
 
     for (i = 0; i < ts->stream->nb_programs; i++)
         if (ts->stream->programs[i]->id == programid) {
