@@ -126,3 +126,5 @@ AVInputFormat ff_vplayer_demuxer = {
     .read_close     = vplayer_read_close,
     .extensions     = "txt",
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
