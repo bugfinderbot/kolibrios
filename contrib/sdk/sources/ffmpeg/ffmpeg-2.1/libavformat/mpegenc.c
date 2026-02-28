@@ -1146,6 +1146,8 @@ static int mpeg_mux_end(AVFormatContext *ctx)
         stream = ctx->streams[i]->priv_data;
 
         assert(av_fifo_size(stream->fifo) == 0);
+    if (!pkt_desc)
+        return AVERROR(ENOMEM);
         av_fifo_free(stream->fifo);
     }
     return 0;
