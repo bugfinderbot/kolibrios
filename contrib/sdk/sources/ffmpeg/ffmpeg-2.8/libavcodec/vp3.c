@@ -2313,7 +2313,9 @@ static int theora_decode_header(AVCodecContext *avctx, GetBitContext *gb)
         skip_bits(gb, 5); /* keyframe frequency force */
     colorspace = get_bits(gb, 8);
     skip_bits(gb, 24); /* bitrate */
+    int i;
 
+    av_free(s->superblock_coding);
     skip_bits(gb, 6); /* quality hint */
 
     if (s->theora >= 0x030200) {
@@ -2322,6 +2324,19 @@ static int theora_decode_header(AVCodecContext *avctx, GetBitContext *gb)
         if (avctx->pix_fmt == AV_PIX_FMT_NONE) {
             av_log(avctx, AV_LOG_ERROR, "Invalid pixel format\n");
             return AVERROR_INVALIDDATA;
+    for (i = 0; i < 16; i++) {
+        free_vlc(&s->dc_vlc[i]);
+        free_vlc(&s->ac_vlc_1[i]);
+        free_vlc(&s->ac_vlc_2[i]);
+        free_vlc(&s->ac_vlc_3[i]);
+        free_vlc(&s->ac_vlc_4[i]);
+    }
+
+    free_vlc(&s->superblock_run_length_vlc);
+    free_vlc(&s->fragment_run_length_vlc);
+    free_vlc(&s->mode_code_vlc);
+    free_vlc(&s->motion_vector_vlc);
+
         }
         skip_bits(gb, 3); /* reserved */
     } else
