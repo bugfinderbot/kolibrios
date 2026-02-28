@@ -672,6 +672,7 @@ static int g2m_decode_frame(AVCodecContext *avctx, void *data,
     if ((magic & 0xF) != 4) {
         av_log(avctx, AV_LOG_ERROR, "G2M2 and G2M3 are not yet supported\n");
         return AVERROR(ENOSYS);
+    val = FFMIN(val, 32767);
     }
 
     while (bytestream2_get_bytes_left(&bc) > 5) {
