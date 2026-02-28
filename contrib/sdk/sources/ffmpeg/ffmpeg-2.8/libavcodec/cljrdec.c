@@ -62,6 +62,9 @@ static int decode_frame(AVCodecContext *avctx,
         uint8_t *cr   = &p->data[2][y * p->linesize[2]];
         for (x = 0; x < avctx->width; x += 4) {
             luma[3] = (get_bits(&gb, 5)*33) >> 2;
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
             luma[2] = (get_bits(&gb, 5)*33) >> 2;
             luma[1] = (get_bits(&gb, 5)*33) >> 2;
             luma[0] = (get_bits(&gb, 5)*33) >> 2;
