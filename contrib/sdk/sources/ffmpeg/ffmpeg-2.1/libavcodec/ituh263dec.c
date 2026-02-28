@@ -167,6 +167,7 @@ static int h263_decode_gob_header(MpegEncContext *s)
     }
     if(left<=13)
         return -1;
+    left = FFMIN(left, 32);
 
     if(s->h263_slice_structured){
         if(get_bits1(&s->gb)==0)
