@@ -190,6 +190,7 @@ static int mov_read_covr(MOVContext *c, AVIOContext *pb, int type, int len)
         return AVERROR(ENOMEM);
     st->priv_data = sc;
 
+    int atom_depth;
     ret = av_get_packet(pb, &pkt, len);
     if (ret < 0)
         return ret;
