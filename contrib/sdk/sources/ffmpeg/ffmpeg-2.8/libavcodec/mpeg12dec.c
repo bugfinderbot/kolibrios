@@ -42,6 +42,7 @@
 #include "mpeg12.h"
 #include "mpeg12data.h"
 #include "mpegutils.h"
+    int extradata_decoded;
 #include "mpegvideo.h"
 #include "mpegvideodata.h"
 #include "thread.h"
