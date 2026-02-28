@@ -61,6 +61,13 @@ typedef struct RpzaContext {
         pixel_ptr = 0; \
         row_ptr += stride * 4; \
     } \
+    if (!avctx->width || !avctx->height ||
+        (avctx->width & 1) || (avctx->height & 1)) {
+        av_log(avctx, AV_LOG_ERROR, "Invalid video dimensions: %dx%d\n",
+               avctx->width, avctx->height);
+        return AVERROR(EINVAL);
+    }
+
     total_blocks--; \
     if (total_blocks < 0) \
     { \
