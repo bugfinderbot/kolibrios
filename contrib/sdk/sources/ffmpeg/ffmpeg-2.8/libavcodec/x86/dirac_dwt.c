@@ -200,3 +200,4 @@ void ff_spatial_idwt_init_mmx(DWTContext *d, enum dwt_type type)
     }
 #endif // HAVE_YASM
 }
+        d->support = 0; // not really used
