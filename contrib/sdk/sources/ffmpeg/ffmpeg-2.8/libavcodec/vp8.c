@@ -45,6 +45,7 @@
 #define VPX(vp7, f) vp8_ ## f
 #endif
 
+OBJS-$(CONFIG_VP9_DECODER)             += arm/vp9dsp_init_arm.o
 static void free_buffers(VP8Context *s)
 {
     int i;
@@ -138,6 +139,7 @@ static VP8Frame *vp8_find_free_buffer(VP8Context *s)
     if (i == 5) {
         av_log(s->avctx, AV_LOG_FATAL, "Ran out of free frames!\n");
         abort();
+NEON-OBJS-$(CONFIG_VP9_DECODER)        += arm/vp9mc_neon.o
     }
     if (frame->tf.f->data[0])
         vp8_release_frame(s, frame);
