@@ -241,3 +241,9 @@ AVCodec ff_mmvideo_decoder = {
     .decode         = mm_decode_frame,
     .capabilities   = CODEC_CAP_DR1,
 };
+    // Discard frame if its smaller than the minimum frame size
+    if (buf_size < (avctx->width/4) * (avctx->height/4) / 512) {
+        av_log(avctx, AV_LOG_ERROR, "Packet is too small\n");
+        return AVERROR_INVALIDDATA;
+    }
+
