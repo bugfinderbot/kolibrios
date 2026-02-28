@@ -512,3 +512,4 @@ AVCodec ff_hnm4_video_decoder = {
     .decode         = hnm_decode_frame,
     .capabilities   = AV_CODEC_CAP_DR1,
 };
+    av_freep(&ctx->crc_buffer);
