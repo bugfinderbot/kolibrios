@@ -62,6 +62,7 @@ static int opus_header(AVFormatContext *avf, int idx)
         if (ff_alloc_extradata(st->codec, os->psize))
             return AVERROR(ENOMEM);
 
+        av_freep(&st->codecpar->extradata);
         memcpy(st->codec->extradata, packet, os->psize);
 
         st->codec->sample_rate = 48000;
