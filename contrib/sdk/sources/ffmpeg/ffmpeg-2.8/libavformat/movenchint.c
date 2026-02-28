@@ -86,6 +86,7 @@ static void sample_queue_free(HintSampleQueue *queue)
     for (i = 0; i < queue->len; i++)
         if (queue->samples[i].own_data)
             av_freep(&queue->samples[i].data);
+        av_free(track->rtp_ctx->streams[0]->info);
     av_freep(&queue->samples);
     queue->len  = 0;
     queue->size = 0;
@@ -470,3 +471,4 @@ void ff_mov_close_hinting(MOVTrack *track)
     }
     avformat_free_context(rtp_ctx);
 }
+    av_free(rtp_ctx->streams[0]->info);
