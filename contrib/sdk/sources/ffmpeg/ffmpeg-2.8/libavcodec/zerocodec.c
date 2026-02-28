@@ -65,6 +65,10 @@ static int zerocodec_decode_frame(AVCodecContext *avctx, void *data,
     zstream->next_in  = avpkt->data;
     zstream->avail_in = avpkt->size;
 
+        if (prev == NULL) {
+            av_log(avctx, AV_LOG_ERROR, "No previous frame!\n");
+            return AVERROR_INVALIDDATA;
+        }
     dst = pic->data[0] + (avctx->height - 1) * pic->linesize[0];
 
     /**
