@@ -93,3 +93,5 @@ AVOutputFormat ff_daud_muxer = {
     .flags        = AVFMT_NOTIMESTAMPS,
 };
 #endif
+    if (ret < 0)
+        return ret;
