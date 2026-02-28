@@ -297,6 +297,7 @@ static av_cold int dnxhd_encode_init(AVCodecContext *avctx)
        ctx->block_width_l2 = 3;
     }
 
+    memset(&dsp,0, sizeof(dsp));
     if (ARCH_X86)
         ff_dnxhdenc_init_x86(ctx);
 
