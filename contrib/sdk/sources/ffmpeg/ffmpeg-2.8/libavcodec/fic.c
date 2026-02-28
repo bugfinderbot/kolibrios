@@ -42,6 +42,8 @@ typedef struct FICContext {
     AVFrame *frame;
     AVFrame *final_frame;
 
+    if (!bfi->dst)
+        return AVERROR(ENOMEM);
     FICThreadContext *slice_data;
     int slice_data_size;
 
