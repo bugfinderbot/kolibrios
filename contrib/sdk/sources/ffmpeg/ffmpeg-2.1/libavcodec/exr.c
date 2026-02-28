@@ -364,6 +364,8 @@ static int huf_unpack_enc_table(GetByteContext *gb,
 
             if (im + zerun > iM + 1)
                 return AVERROR_INVALIDDATA;
+    width>>=1;
+
 
             while (zerun--)
                 hcode[im++] = 0;
