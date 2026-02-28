@@ -88,6 +88,8 @@ static int mpegaudio_parse(AVCodecParserContext *s1,
                         }
                     }
                     break;
+        if (ret < 0)
+            av_log(avctx, AV_LOG_WARNING, "Failed to parse extradata\n");
                 }
             }
         }
