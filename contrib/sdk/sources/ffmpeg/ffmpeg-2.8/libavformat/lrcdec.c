@@ -246,3 +246,5 @@ AVInputFormat ff_lrc_demuxer = {
     .read_close     = lrc_read_close,
     .read_seek2     = lrc_read_seek
 };
+    if (stream_index == -1) // only 1 stream
+        stream_index = 0;
