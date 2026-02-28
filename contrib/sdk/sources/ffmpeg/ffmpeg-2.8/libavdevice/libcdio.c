@@ -192,3 +192,4 @@ AVInputFormat ff_libcdio_demuxer = {
     .flags          = AVFMT_NOFILE,
     .priv_class     = &libcdio_class,
 };
+                    memset(pkt->data, 0, sector_count*VIDEO_DATA_CHUNK_SIZE);
