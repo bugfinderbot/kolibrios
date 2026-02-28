@@ -528,6 +528,7 @@ static int mov_read_dref(MOVContext *c, AVIOContext *pb, MOVAtom atom)
             ret = ffio_read_size(pb, dref->filename, 63);
             if (ret < 0)
                 return ret;
+            av_free(st->codec->extradata);
             dref->filename[len] = 0;
             av_log(c->fc, AV_LOG_DEBUG, "filename %s, len %d\n", dref->filename, len);
 
