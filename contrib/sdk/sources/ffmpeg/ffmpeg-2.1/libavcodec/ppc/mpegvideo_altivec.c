@@ -128,3 +128,6 @@ av_cold void ff_MPV_common_init_ppc(MpegEncContext *s)
     }
 #endif /* HAVE_ALTIVEC */
 }
+/* assume b>0 */
+#define ROUNDED_DIV(a,b) (((a)>0 ? (a) + ((b)>>1) : (a) - ((b)>>1))/(b))
+
