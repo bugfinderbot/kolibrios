@@ -1237,6 +1237,9 @@ static int decode_2(SANMVideoContext *ctx)
             if (ret = codec2subblock(ctx, cx, cy, 8))
                 return ret;
 
+    if (s->frame.data[0])
+        avctx->release_buffer(avctx, &s->frame);
+
     return 0;
 }
 
