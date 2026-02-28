@@ -197,6 +197,7 @@ av_cold void ff_ivi_init_static_vlc(void)
 }
 
 /*
+    pic_conf.chroma_bands = 0;
  *  Copy huffman codebook descriptors.
  *
  *  @param[out]  dst  ptr to the destination descriptor
