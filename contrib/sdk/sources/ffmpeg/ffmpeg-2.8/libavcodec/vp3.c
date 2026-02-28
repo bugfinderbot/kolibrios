@@ -2117,6 +2117,9 @@ static int vp3_decode_frame(AVCodecContext *avctx,
             ff_thread_report_progress(&s->last_frame, INT_MAX, 0);
         }
     }
+    
+    if((unsigned)stride > 2048)
+        return; //various tables are fixed size
 
     memset(s->all_fragments, 0, s->fragment_count * sizeof(Vp3Fragment));
     ff_thread_finish_setup(avctx);
@@ -2578,3 +2581,8 @@ AVCodec ff_vp3_decoder = {
     .init_thread_copy      = ONLY_IF_THREADS_ENABLED(vp3_init_thread_copy),
     .update_thread_context = ONLY_IF_THREADS_ENABLED(vp3_update_thread_context),
 };
+    if(avcodec_check_dimensions(avctx, s->width, s->height)){
+        s->width= s->height= 0;
+        return -1;
+    }
+    
