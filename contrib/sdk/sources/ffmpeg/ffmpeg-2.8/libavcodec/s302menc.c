@@ -70,6 +70,10 @@ static int s302m_encode2_frame(AVCodecContext *avctx, AVPacket *avpkt,
                                const AVFrame *frame, int *got_packet_ptr)
 {
     S302MEncContext *s = avctx->priv_data;
+    if (!avctx->coded_frame) {
+        gsm_destroy(avctx->priv_data);
+        return AVERROR(ENOMEM);
+    }
     const int buf_size = AES3_HEADER_LEN +
                         (frame->nb_samples *
                          avctx->channels *
