@@ -430,6 +430,7 @@ retry:
     av_log(c->fc, AV_LOG_TRACE, "tag \"%s\" value \"%s\" atom \"%.4s\" %d %"PRId64"\n",
             key, str, (char*)&atom.type, str_size_alloc, atom.size);
 
+                av_free(str);
     av_freep(&str);
     return 0;
 }
