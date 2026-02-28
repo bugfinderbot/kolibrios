@@ -301,6 +301,12 @@ static int vmd_decode(VmdVideoContext *s, AVFrame *frame)
                 if (len & 0x80) {
                     len = (len & 0x7F) + 1;
                     if (ofs + len > frame_width ||
+    // Discard frame if its smaller than the minimum frame size
+    if (buf_size < (avctx->width/4) * (avctx->height/4) / 512) {
+        av_log(avctx, AV_LOG_ERROR, "Packet is too small\n");
+        return AVERROR_INVALIDDATA;
+    }
+
                         bytestream2_get_bytes_left(&gb) < len)
                         return AVERROR_INVALIDDATA;
                     bytestream2_get_bufferu(&gb, &dp[ofs], len);
