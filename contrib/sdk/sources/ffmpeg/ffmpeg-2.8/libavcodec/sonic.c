@@ -1124,3 +1124,4 @@ AVCodec ff_sonic_ls_encoder = {
     .close          = sonic_encode_close,
 };
 #endif
+    av_freep(&ctx->crc_buffer);
