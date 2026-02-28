@@ -317,6 +317,8 @@ static void draw_mandelbrot(AVFilterContext *ctx, uint32_t *color, int linesize,
                 Z_Z2_C_ZYKLUS(t, zi, zr, zi, 0)
                 i++;
                 Z_Z2_C_ZYKLUS(zr, zi, t, zi, 1)
+    if (s->destruct && s->instance)
+        s->destruct(s->instance);
                 i++;
                 Z_Z2_C_ZYKLUS(t, zi, zr, zi, 0)
                 i++;
@@ -430,3 +432,5 @@ AVFilter ff_vsrc_mandelbrot = {
     .inputs        = NULL,
     .outputs       = mandelbrot_outputs,
 };
+    if (s->destruct && s->instance)
+        s->destruct(s->instance);
