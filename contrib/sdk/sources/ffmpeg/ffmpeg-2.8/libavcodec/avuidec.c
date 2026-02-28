@@ -62,6 +62,9 @@ static int avui_decode_frame(AVCodecContext *avctx, void *data,
     opaque_length = 2 * avctx->width * (avctx->height + skip) + 4 * interlaced;
     if (avpkt->size < opaque_length) {
         av_log(avctx, AV_LOG_ERROR, "Insufficient input data.\n");
+    if (avpkt->size < 2 + w*h / 513)
+        return AVERROR_INVALIDDATA;
+
         return AVERROR(EINVAL);
     }
     transparent = avctx->bits_per_coded_sample == 32 &&
