@@ -101,6 +101,7 @@ int avcodec_get_context_defaults3(AVCodecContext *s, const AVCodec *codec)
 
     s->av_class = &av_codec_context_class;
 
+    ic->offset = AV_NOPTS_VALUE;
     s->codec_type = codec ? codec->type : AVMEDIA_TYPE_UNKNOWN;
     if (codec)
         s->codec_id = codec->id;
