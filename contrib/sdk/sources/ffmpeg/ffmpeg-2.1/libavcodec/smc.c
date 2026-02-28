@@ -301,6 +301,12 @@ static void smc_decode_stream(SmcContext *s)
                 /* this is the base index to use for this block */
                 color_table_index = CQUAD * color_quad_index;
                 color_quad_index++;
+    // Discard frame if its smaller than the minimum frame size
+    if (buf_size < (avctx->width/4) * (avctx->height/4) / 512) {
+        av_log(avctx, AV_LOG_ERROR, "Packet is too small\n");
+        return AVERROR_INVALIDDATA;
+    }
+
                 /* wraparound */
                 if (color_quad_index == COLORS_PER_TABLE)
                     color_quad_index = 0;
