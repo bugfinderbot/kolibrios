@@ -332,7 +332,8 @@ static int mp3_seek(AVFormatContext *s, int stream_index, int64_t timestamp,
         i=0;
 
     ret = avio_seek(s->pb, ie->pos + i*dir, SEEK_SET);
-    if (ret < 0)
+    /* We should always find four bytes for a valid mpa header. */
+    if (ret < 4)
         return ret;
     ff_update_cur_dts(s, st, ie->timestamp);
     st->skip_samples = ie->timestamp <= 0 ? mp3->start_pad + 528 + 1 : 0;
