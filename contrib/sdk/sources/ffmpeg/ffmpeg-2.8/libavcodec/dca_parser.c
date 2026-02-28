@@ -182,3 +182,7 @@ AVCodecParser ff_dca_parser = {
     .parser_parse   = dca_parse,
     .parser_close   = ff_parse_close,
 };
+        if (s->prim_channels > 0 &&
+            s->channel_order_tab[s->prim_channels - 1] < 0)
+            return -1;
+
