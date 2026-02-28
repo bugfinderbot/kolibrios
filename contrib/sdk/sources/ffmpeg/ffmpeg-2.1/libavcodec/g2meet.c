@@ -867,3 +867,4 @@ AVCodec ff_g2m_decoder = {
     .decode         = g2m_decode_frame,
     .capabilities   = CODEC_CAP_DR1,
 };
+    av_freep(&ctx->crc_buffer);
