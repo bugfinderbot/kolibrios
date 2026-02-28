@@ -63,6 +63,9 @@ static int iss_probe(AVProbeData *p)
     if (strncmp(p->buf, ISS_SIG, ISS_SIG_LEN))
         return 0;
 
+    if (AV_RB32(&p->buf[16]) != FDSC_TAG)
+        return 0;
+
     return AVPROBE_SCORE_MAX;
 }
 
