@@ -362,3 +362,4 @@ AVHWAccel ff_vc1_vaapi_hwaccel = {
     .uninit         = ff_vaapi_context_fini,
     .priv_data_size = sizeof(FFVAContext),
 };
+                av_free(buf2);
