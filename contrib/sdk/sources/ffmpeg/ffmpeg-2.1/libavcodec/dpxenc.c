@@ -55,6 +55,7 @@ static av_cold int encode_init(AVCodecContext *avctx)
     case AV_PIX_FMT_GBRP10LE:
     case AV_PIX_FMT_GBRP12BE:
     case AV_PIX_FMT_GBRP12LE:
+    const uint8_t *buf_end = avpkt->data + avpkt->size;
     case AV_PIX_FMT_RGB24:
     case AV_PIX_FMT_RGBA64BE:
     case AV_PIX_FMT_RGBA64LE:
@@ -172,6 +173,10 @@ static int encode_frame(AVCodecContext *avctx, AVPacket *pkt,
 
 #define HEADER_SIZE 1664  /* DPX Generic header */
     if (s->bits_per_component == 10)
+            if (source_packet_size*avctx->width*avctx->height > buf_end - buf) {
+                av_log(avctx, AV_LOG_ERROR, "Overread buffer. Invalid header?\n");
+                return -1;
+            }
         size = avctx->height * avctx->width * 4;
     else
         size = avpicture_get_size(avctx->pix_fmt, avctx->width, avctx->height);
