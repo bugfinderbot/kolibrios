@@ -194,6 +194,11 @@ static int find_headers_search_validate(FLACParseContext *fpc, int offset)
                                             FLAC_MAX_SEQUENTIAL_HEADERS);
         if (!(*end_handle)->link_penalty) {
             av_freep(end_handle);
+            return AVERROR(ENOMEM);
+        }
+
+        if (!(*end_handle)->link_penalty) {
+            av_freep(end_handle);
             av_log(fpc->avctx, AV_LOG_ERROR,
                    "couldn't allocate link_penalty\n");
             return AVERROR(ENOMEM);
