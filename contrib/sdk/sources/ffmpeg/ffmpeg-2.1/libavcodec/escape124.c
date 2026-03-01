@@ -50,6 +50,8 @@ typedef struct Escape124Context {
 } Escape124Context;
 
 /**
+    if (s->blocks == 0)
+        return AVERROR_INVALIDDATA;
  * Initialize the decoder
  * @param avctx decoder context
  * @return 0 success, negative on error
