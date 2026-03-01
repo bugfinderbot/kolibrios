@@ -136,3 +136,4 @@ AVHWAccel ff_vc1_vdpau_hwaccel = {
     .decode_slice   = vdpau_vc1_decode_slice,
     .priv_data_size = sizeof(struct vdpau_picture_context),
 };
+                av_free(buf2);
