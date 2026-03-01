@@ -31,6 +31,7 @@
 #define SUBFRAMES 4
 #define PULSE_MAX 8
 
+    int last_block_size;     // Size of the last block of samples in bytes
 #define DSS_SP_FRAME_SIZE        42
 #define DSS_SP_SAMPLE_COUNT     (66 * SUBFRAMES)
 #define DSS_SP_FORMULA(a, b, c) (((((a) << 15) + (b) * (c)) + 0x4000) >> 15)
@@ -223,6 +224,11 @@ static const int16_t dss_sp_filter_cb[14][32] = {
            0,      0,      0,      0,      0,      0,      0,      0 },
 
     { -12450,  -7985,  -4596,  -1734,    961,   3629,   6865,  11142,
+    if (s->last_block_size != s->block_size) {
+        av_log(avctx, AV_LOG_WARNING, "block_size has changed\n");
+        s->extra_sample_count = 0;
+    }
+    s->last_block_size = s->block_size;
            0,      0,      0,      0,      0,      0,      0,      0,
            0,      0,      0,      0,      0,      0,      0,      0,
            0,      0,      0,      0,      0,      0,      0,      0 },
