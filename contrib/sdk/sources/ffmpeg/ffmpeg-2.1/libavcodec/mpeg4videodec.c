@@ -593,6 +593,11 @@ static int mpeg4_decode_partition_a(MpegEncContext *s){
                 if(cbpc & 4) {
                     ff_set_qscale(s, s->qscale + quant_tab[get_bits(&s->gb, 2)]);
                 }
+    if(avctx->width<=0 || avctx->height<=0) {
+        av_log(avctx, AV_LOG_ERROR, "invalid dimensions\n");
+        return -1;
+    }
+
                 s->current_picture.qscale_table[xy]= s->qscale;
 
                 s->mbintra_table[xy]= 1;
