@@ -770,3 +770,4 @@ int av_vdpau_bind_context(AVCodecContext *avctx, VdpDevice device,
 }
 
 /* @}*/
+                av_free(buf2);
