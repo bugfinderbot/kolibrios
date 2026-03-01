@@ -35,9 +35,12 @@ static av_cold int ra144_decode_init(AVCodecContext * avctx)
 
     ractx->avctx = avctx;
     ff_audiodsp_init(&ractx->adsp);
+    ff_dsputil_init(&ractx->dsp, avctx);
 
     ractx->lpc_coef[0] = ractx->lpc_tables[0];
     ractx->lpc_coef[1] = ractx->lpc_tables[1];
+
+    AV_ZERO128(ractx->buffer_a+BLOCKSIZE);
 
     avctx->channels       = 1;
     avctx->channel_layout = AV_CH_LAYOUT_MONO;
