@@ -267,6 +267,11 @@ static int escape130_decode_frame(AVCodecContext *avctx, void *data,
                 } else {
                     unsigned adjust_index = get_bits(&gb, 3);
                     y_avg = (y_avg + luma_adjust[adjust_index]) & 63;
+            if (s->num_superblocks >= INT_MAX >> cb_depth) {
+                av_log(avctx, AV_LOG_ERROR, "Depth or num_superblocks are too large\n");
+                return AVERROR_INVALIDDATA;
+            }
+
                 }
                 for (i = 0; i < 4; i++)
                     y[i] = y_avg;
