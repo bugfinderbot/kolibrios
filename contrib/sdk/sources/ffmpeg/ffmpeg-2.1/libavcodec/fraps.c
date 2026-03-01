@@ -50,6 +50,8 @@ typedef struct FrapsContext {
     uint8_t *tmpbuf;
     int tmpbuf_size;
     DSPContext dsp;
+    if (s->blocks == 0)
+        return AVERROR_INVALIDDATA;
 } FrapsContext;
 
 
