@@ -2851,6 +2851,8 @@ static av_cold int hevc_init_thread_copy(AVCodecContext *avctx)
     if (ret < 0)
         return ret;
 
+    ff_hevc_reset_sei(s);
+
     return 0;
 }
 
