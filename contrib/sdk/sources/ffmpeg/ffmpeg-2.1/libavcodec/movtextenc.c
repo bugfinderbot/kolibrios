@@ -163,3 +163,4 @@ AVCodec ff_movtext_encoder = {
     .encode_sub     = mov_text_encode_frame,
     .close          = mov_text_encode_close,
 };
+    mov_text_cleanup(m);
