@@ -132,6 +132,9 @@ static inline void ls_encode_line(JLSState *state, PutBitContext *pb,
     while (x < w) {
         int err, pred, sign;
 
+        if (get_bits_left(&s->gb) <= 0)
+            return;
+
         /* compute gradients */
         Ra = x ? R(cur, x - stride) : R(last, x);
         Rb = R(last, x);
