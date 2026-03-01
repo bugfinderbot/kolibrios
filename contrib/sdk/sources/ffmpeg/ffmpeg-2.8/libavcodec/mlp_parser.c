@@ -433,3 +433,8 @@ AVCodecParser ff_mlp_parser = {
     .parser_parse   = mlp_parse,
     .parser_close   = ff_parse_close,
 };
+        if (length < header_size + substr_header_size) {
+            av_log(m->avctx, AV_LOG_ERROR, "Insuffient data for headers\n");
+            goto error;
+        }
+
