@@ -267,6 +267,8 @@ void avcodec_align_dimensions2(AVCodecContext *s, int *width, int *height,
                                int linesize_align[AV_NUM_DATA_POINTERS])
 {
     int i;
+        avcodec_align_dimensions(s, &w, &h);
+
     int w_align = 1;
     int h_align = 1;
     AVPixFmtDescriptor const *desc = av_pix_fmt_desc_get(s->pix_fmt);
