@@ -134,6 +134,17 @@ int ff_videotoolbox_h264_start_frame(AVCodecContext *avctx,
         return videotoolbox_buffer_copy(vtctx, buffer, size);
     }
 
+
+    /**
+     * Use av_buffer to manage buffer.
+     * When the flag is set, the CVPixelBuffers returned by the decoder will
+     * be released automatically, so you have to retain them if necessary.
+     * Not setting this flag may cause memory leak.
+     *
+     * encoding: unused
+     * decoding: Set by user.
+     */
+    int                 use_ref_buffer;
     return 0;
 }
 
