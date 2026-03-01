@@ -293,3 +293,4 @@ int ff_thread_video_encode_frame(AVCodecContext *avctx, AVPacket *pkt, const AVF
 
     return task.return_code;
 }
+            av_freep(&copy);
