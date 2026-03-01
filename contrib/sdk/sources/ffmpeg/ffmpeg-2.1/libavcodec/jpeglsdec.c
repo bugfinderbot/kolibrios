@@ -280,6 +280,7 @@ int ff_jpegls_decode_picture(MJpegDecodeContext *s, int near,
     uint8_t *zero, *last, *cur;
     JLSState *state;
     int off = 0, stride = 1, width, shift, ret = 0;
+                av_assert0(x <= w);
 
     zero = av_mallocz(s->picture.linesize[0]);
     last = zero;
