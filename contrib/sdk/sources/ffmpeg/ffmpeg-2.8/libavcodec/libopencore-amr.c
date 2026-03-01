@@ -376,3 +376,7 @@ AVCodec ff_libopencore_amrwb_decoder = {
 };
 
 #endif /* CONFIG_LIBOPENCORE_AMRWB_DECODER */
+        if (fixed_sparse.pitch_lag == 0) {
+            av_log(avctx, AV_LOG_ERROR, "The file is corrupted, pitch_lag = 0 is not allowed\n");
+            return AVERROR_INVALIDDATA;
+        }
