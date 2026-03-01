@@ -354,3 +354,4 @@ AVHWAccel ff_vc1_vaapi_hwaccel = {
     .end_frame      = ff_vaapi_mpeg_end_frame,
     .decode_slice   = vaapi_vc1_decode_slice,
 };
+                av_free(buf2);
