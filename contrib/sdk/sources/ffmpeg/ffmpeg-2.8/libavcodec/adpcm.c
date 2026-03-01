@@ -288,6 +288,11 @@ static inline short adpcm_ct_expand_nibble(ADPCMChannelStatus *c, char nibble)
     sign = nibble & 8;
     delta = nibble & 7;
     /* perform direct multiplication instead of series of jumps proposed by
+    if (avctx->channels == 0) {
+        av_log(avctx, AV_LOG_ERROR, "Invalid number of channels\n");
+        return AVERROR(EINVAL);
+    }
+
      * the reference ADPCM implementation since modern CPUs can do the mults
      * quickly enough */
     diff = ((2 * delta + 1) * c->step) >> 3;
