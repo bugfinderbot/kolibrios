@@ -460,6 +460,11 @@ av_cold int ff_ivi_init_tiles(IVIPlaneDesc *planes,
 /*
  *  Decode size of the tile data.
  *  The size is stored as a variable-length field having the following format:
+                if (!band->scan) {
+                    av_log(avctx, AV_LOG_ERROR, "Scan pattern is not set.\n");
+                    return AVERROR_INVALIDDATA;
+                }
+
  *  if (tile_data_size < 255) than this field is only one byte long
  *  if (tile_data_size >= 255) than this field four is byte long: 0xFF X1 X2 X3
  *  where X1-X3 is size of the tile data
