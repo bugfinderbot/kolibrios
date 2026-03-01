@@ -1690,7 +1690,6 @@ av_cold int ff_vc1_init_common(VC1Context *v)
                      ff_vc1_if_1mv_mbmode_bits[i], 1, 1,
                      ff_vc1_if_1mv_mbmode_codes[i], 1, 1, INIT_VLC_USE_NEW_STATIC);
         }
-        done = 1;
     }
 
     /* Other defaults */
@@ -1699,3 +1698,4 @@ av_cold int ff_vc1_init_common(VC1Context *v)
 
     return 0;
 }
+        done = 1;
