@@ -288,6 +288,11 @@ static int paf_vid_decode(AVCodecContext *avctx, void *data,
         c->pic->pict_type = AV_PICTURE_TYPE_P;
     }
 
+    if (avctx->channels == 0) {
+        av_log(avctx, AV_LOG_ERROR, "Invalid number of channels\n");
+        return AVERROR(EINVAL);
+    }
+
     if (code & 0x40) {
         uint32_t *out = (uint32_t *)c->pic->data[1];
         int index, count;
