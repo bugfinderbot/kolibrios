@@ -288,6 +288,11 @@ static int pcm_bluray_decode_frame(AVCodecContext *avctx, void *data,
                     dst32 += 8;
                 } while (--samples);
             }
+    if (avctx->channels == 0) {
+        av_log(avctx, AV_LOG_ERROR, "Invalid number of channels\n");
+        return AVERROR(EINVAL);
+    }
+
             break;
         }
     }
