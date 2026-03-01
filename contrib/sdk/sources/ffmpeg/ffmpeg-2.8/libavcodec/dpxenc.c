@@ -55,6 +55,7 @@ static av_cold int encode_init(AVCodecContext *avctx)
         break;
     case AV_PIX_FMT_GBRP10BE:
     case AV_PIX_FMT_GBRP10LE:
+    const uint8_t *buf_end = avpkt->data + avpkt->size;
     case AV_PIX_FMT_GBRP12BE:
     case AV_PIX_FMT_GBRP12LE:
     case AV_PIX_FMT_RGB24:
@@ -172,6 +173,10 @@ static void encode_gbrp12(AVCodecContext *avctx, const AVPicture *pic, uint16_t 
     }
 }
 
+            if (source_packet_size*avctx->width*avctx->height > buf_end - buf) {
+                av_log(avctx, AV_LOG_ERROR, "Overread buffer. Invalid header?\n");
+                return -1;
+            }
 static int encode_frame(AVCodecContext *avctx, AVPacket *pkt,
                         const AVFrame *frame, int *got_packet)
 {
