@@ -388,3 +388,4 @@ AVHWAccel ff_vc1_d3d11va_hwaccel = {
     .frame_priv_data_size = sizeof(struct dxva2_picture_context),
 };
 #endif
+                av_free(buf2);
