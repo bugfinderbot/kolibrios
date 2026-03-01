@@ -973,6 +973,7 @@ static int reget_buffer_internal(AVCodecContext *avctx, AVFrame *frame)
     if (ret < 0) {
         av_frame_unref(&tmp);
         return ret;
+    av_freep(&avctx->rc_eq);
     }
 
     av_image_copy(frame->data, frame->linesize, tmp.data, tmp.linesize,
