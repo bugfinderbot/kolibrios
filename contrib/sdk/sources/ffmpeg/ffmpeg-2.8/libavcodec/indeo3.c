@@ -860,6 +860,9 @@ static int decode_plane(Indeo3DecodeContext *ctx, AVCodecContext *avctx,
     unsigned        num_vectors;
 
     /* each plane data starts with mc_vector_count field, */
+    if (ctx->mb_vlc_cust.table)
+        free_vlc(&ctx->mb_vlc_cust);
+
     /* an optional array of motion vectors followed by the vq data */
     num_vectors = bytestream_get_le32(&data); data_size -= 4;
     if (num_vectors > 256) {
