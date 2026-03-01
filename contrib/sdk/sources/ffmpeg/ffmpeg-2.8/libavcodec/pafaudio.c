@@ -80,3 +80,8 @@ AVCodec ff_paf_audio_decoder = {
     .decode       = paf_audio_decode,
     .capabilities = AV_CODEC_CAP_DR1,
 };
+    if (avctx->channels == 0) {
+        av_log(avctx, AV_LOG_ERROR, "Invalid number of channels\n");
+        return AVERROR(EINVAL);
+    }
+
