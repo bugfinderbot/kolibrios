@@ -5449,7 +5449,7 @@ static int vc1_decode_sprites(VC1Context *v, GetBitContext* gb)
 
     if (!s->current_picture.f.data[0]) {
         av_log(avctx, AV_LOG_ERROR, "Got no sprites\n");
-        return -1;
+            goto err;
     }
 
     if (v->two_sprites && (!s->last_picture_ptr || !s->last_picture.f.data[0])) {
