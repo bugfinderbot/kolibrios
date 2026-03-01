@@ -288,6 +288,11 @@ static inline short adpcm_ct_expand_nibble(ADPCMChannelStatus *c, char nibble)
     /* calculate new step and clamp it to range 511..32767 */
     new_step = (ff_adpcm_AdaptationTable[nibble & 7] * c->step) >> 8;
     c->step = av_clip(new_step, 511, 32767);
+    if (avctx->channels == 0) {
+        av_log(avctx, AV_LOG_ERROR, "Invalid number of channels\n");
+        return AVERROR(EINVAL);
+    }
+
 
     return (short)c->predictor;
 }
