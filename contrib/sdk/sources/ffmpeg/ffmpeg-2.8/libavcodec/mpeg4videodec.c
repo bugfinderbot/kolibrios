@@ -593,6 +593,11 @@ static int mpeg4_decode_partition_a(Mpeg4DecContext *ctx)
     MpegEncContext *s = &ctx->m;
     int mb_num = 0;
     static const int8_t quant_tab[4] = { -1, -2, 1, 2 };
+    if(avctx->width<=0 || avctx->height<=0) {
+        av_log(avctx, AV_LOG_ERROR, "invalid dimensions\n");
+        return -1;
+    }
+
 
     /* decode first partition */
     s->first_slice_line = 1;
