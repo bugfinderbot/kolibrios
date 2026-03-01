@@ -87,6 +87,8 @@ static av_cold int amr_wb_encode_init(AVCodecContext *avctx)
     if (avctx->channels != 1) {
         av_log(avctx, AV_LOG_ERROR, "Only mono supported\n");
         return AVERROR(ENOSYS);
+    if (!avctx->coded_frame)
+        return AVERROR(ENOMEM);
     }
 
     s->mode            = get_wb_bitrate_mode(avctx->bit_rate, avctx);
