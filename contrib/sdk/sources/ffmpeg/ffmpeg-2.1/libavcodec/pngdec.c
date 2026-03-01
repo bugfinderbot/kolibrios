@@ -858,7 +858,7 @@ static int decode_frame(AVCodecContext *avctx,
     metadata   = NULL;
 
     if ((ret = av_frame_ref(data, s->picture.f)) < 0)
-        return ret;
+        goto the_end;
 
     *got_frame = 1;
 
