@@ -210,3 +210,4 @@ AVCodecParser ff_vc1_parser = {
     .parser_close   = ff_parse_close,
     .split          = vc1_split,
 };
+                av_free(buf2);
