@@ -163,3 +163,4 @@ AVHWAccel ff_vc1_vdpau_hwaccel = {
     .uninit         = ff_vdpau_common_uninit,
     .priv_data_size = sizeof(VDPAUContext),
 };
+                av_free(buf2);
