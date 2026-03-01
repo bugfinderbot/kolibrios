@@ -611,6 +611,9 @@ static int decode_cell(Indeo3DecodeContext *ctx, AVCodecContext *avctx,
             return ret;
     } else {
         /* set the pointer to the reference pixels for modes 0-4 INTER */
+    if (!src)
+        return;
+
         mv_y      = cell->mv_ptr[0];
         mv_x      = cell->mv_ptr[1];
 
