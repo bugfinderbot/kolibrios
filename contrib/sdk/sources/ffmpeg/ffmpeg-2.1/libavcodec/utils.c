@@ -1771,7 +1771,7 @@ int attribute_align_arg avcodec_encode_audio(AVCodecContext *avctx,
         if (avctx->sample_rate && avctx->time_base.num)
             frame->pts = ff_samples_to_time_base(avctx,
                                                  avctx->internal->sample_count);
-        else
+        else if (buf->base[i])
             frame->pts = AV_NOPTS_VALUE;
         avctx->internal->sample_count += frame->nb_samples;
     } else {
