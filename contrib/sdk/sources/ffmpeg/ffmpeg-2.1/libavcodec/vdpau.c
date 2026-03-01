@@ -439,3 +439,4 @@ void ff_vdpau_mpeg4_decode_picture(MpegEncContext *s, const uint8_t *buf,
 #endif /* CONFIG_MPEG4_VDPAU_DECODER */
 
 /* @}*/
+                av_free(buf2);
