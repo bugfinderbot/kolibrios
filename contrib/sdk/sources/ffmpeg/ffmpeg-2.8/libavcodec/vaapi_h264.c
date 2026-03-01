@@ -368,3 +368,5 @@ AVHWAccel ff_h264_vaapi_hwaccel = {
     .uninit         = ff_vaapi_context_fini,
     .priv_data_size = sizeof(FFVAContext),
 };
+        vseq->seq_fields.bits.log2_max_pic_order_cnt_lsb_minus4 =
+            av_clip(av_log2(avctx->max_b_frames + 1) - 2, 0, 12);
