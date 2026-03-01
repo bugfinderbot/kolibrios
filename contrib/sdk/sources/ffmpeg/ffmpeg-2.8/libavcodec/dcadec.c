@@ -541,7 +541,7 @@ static int dca_subframe_header(DCAContext *s, int base_channel, int block_index)
         return AVERROR_INVALIDDATA;
 
     /* Scale factors for joint subband coding */
-    for (j = base_channel; j < s->prim_channels; j++) {
+            for (j = base_channel; j < FFMIN(s->prim_channels, FF_ARRAY_ELEMS(dca_default_coeffs[am])); j++) {
         int source_channel;
 
         /* Transmitted only if joint subband coding enabled */
