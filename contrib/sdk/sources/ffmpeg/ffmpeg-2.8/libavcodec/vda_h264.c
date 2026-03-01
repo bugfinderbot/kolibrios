@@ -135,6 +135,17 @@ static int vda_old_h264_end_frame(AVCodecContext *avctx)
     AVBufferRef *buffer;
     int status;
 
+    /**
+     * Use av_buffer to manage buffer.
+     * When the flag is set, the CVPixelBuffers returned by the decoder will
+     * be released automatically, so you have to retain them if necessary.
+     * Not setting this flag may cause memory leak.
+     *
+     * encoding: unused
+     * decoding: Set by user.
+     */
+    int                 use_ref_buffer;
+
     if (!vda_ctx->decoder || !vda->bitstream)
         return -1;
 
